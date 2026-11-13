@@ -1,174 +1,137 @@
-# 🚀 PolyglotMesh – GraalVM Multi-Language Runtime Sandbox
+# PolyglotMesh
 
-**PolyglotMesh** is a multi-language code execution platform designed to execute Python, JavaScript, and Java code within a unified Java runtime environment using **GraalVM Polyglot Engine**.
+PolyglotMesh is a browser coding workspace for running Python and JavaScript guest code inside a Java service through the GraalVM Polyglot API, plus restricted single-file Java console programs.
 
-Built with Java, Spring Boot 3, React, and GraalVM, the platform aims to provide a browser-based coding environment where developers can write, execute, and test code across multiple programming languages without deploying separate microservices for each language.
+## Features
 
----
+- Monaco multi-file editor with Python, JavaScript, and Java tabs.
+- GraalPy/GraalJS guest execution through a Spring WebFlux API.
+- Captured stdout, stderr, syntax/runtime errors, and measured wall-clock duration.
+- Bounded execution workers, bounded queue, request code-size checks, output caps, and GraalVM statement limits.
+- Guest contexts with no host class access, filesystem/socket I/O, environment access, native access, or guest-created threads.
+- A restricted Java runner for a single `Main` class, primitive/String locals, conditionals, basic `Math`, and `System.out` output.
+- Reactive MongoDB script CRUD and execution-history APIs with pagination.
+- Backend-reported runtime status, responsive dark IDE, Docker Compose, environment examples.
 
-## 🎯 Project Objectives
+## Technology
 
-- Execute multiple programming languages within a unified runtime.
-- Reduce inter-service communication overhead.
-- Provide isolated execution contexts for user-submitted code.
-- Manage execution time and resource consumption.
-- Provide a browser-based IDE for writing and executing code.
-- Expose execution capabilities through REST APIs.
+- Java 21, Spring Boot 3.4, Spring WebFlux, Spring Data MongoDB, Bean Validation.
+- GraalVM Polyglot API 24.2.1 with GraalPy and GraalJS community artifacts.
+- React 18, TypeScript, Vite, Monaco Editor, TanStack Query, Axios, React Router, Lucide.
+- MongoDB 7, Docker Compose.
 
-## ✨ Planned Features
+The guest language artifacts are Maven dependencies; the container therefore includes them in the application classpath rather than assuming the base JRE already contains GraalPy or GraalJS. GraalVM documents the same Maven artifact pattern for Polyglot embeddings. See [GraalVM embedding languages](https://www.graalvm.org/jdk21/reference-manual/embed-languages/) and [Polyglot sandboxing](https://www.graalvm.org/jdk21/security-guide/polyglot-sandbox/).
 
-- **Multi-Language Execution:** Execute Python, JavaScript, and Java using GraalVM.
-- **Polyglot Engine:** Integrate GraalVM and Truffle for multi-language execution.
-- **Execution Sandbox:** Configure restricted execution environments for user-submitted code.
-- **Resource Management:** Implement execution timeouts and resource controls.
-- **REST API:** Provide endpoints for submitting code and retrieving execution results.
-- **Web-Based IDE:** Build a multi-tab coding interface using React and Monaco Editor.
-- **Execution Results:** Display program output, errors, and execution status.
+## Architecture
 
-## 🛠️ Technology Stack
-
-| Component | Technology |
-|---|---|
-| Backend | Java |
-| Backend Framework | Spring Boot 3 |
-| Polyglot Runtime | GraalVM |
-| Language Implementation Framework | Truffle |
-| Frontend | React.js |
-| Code Editor | Monaco Editor |
-| API Communication | REST API |
-| Build Tool | Maven |
-| Version Control | Git & GitHub |
-
-## 🏗️ High-Level Architecture
-
-```text
-                 React Frontend
-                       |
-                       |
-              Monaco Code Editor
-                       |
-                       |
-                 REST API
-                       |
-                       |
-              Spring Boot Backend
-                       |
-                       |
-               Execution Service
-                       |
-                       |
-              GraalVM Polyglot
-                       |
-             +---------+---------+
-             |         |         |
-           Python  JavaScript   Java
-             |         |         |
-             +---------+---------+
-                       |
-                Execution Output
-                       |
-                 React Frontend
+```mermaid
+flowchart LR
+  UI[React + Monaco] -->|REST JSON| API[Spring WebFlux Controllers]
+  API --> SVC[Services]
+  SVC --> EXEC[Bounded guest executor]
+  EXEC --> ENGINE[GraalVM Polyglot Context]
+  ENGINE --> PY[GraalPy]
+  ENGINE --> JS[GraalJS]
+  SVC --> MONGO[(MongoDB)]
 ```
 
-## 📂 Project Structure
+Backend packages follow controller → service → repository, with request/response DTOs, entity mapping, exception advice, an extensible language registry, and a dedicated execution engine/sandbox package. The frontend is organized by feature (`ide`, `scripts`, `executions`, `analytics`, and `runtime`) with reusable layout and editor components.
 
-```text
-PolyglotMesh/
-│
-├── backend/
-│   ├── src/
-│   ├── pom.xml
-│   └── README.md
-│
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   └── package.json
-│
-├── docs/
-│   └── architecture.md
-│
-└── README.md
+## Prerequisites
+
+- Java 21 for local backend development; Maven 3.9+.
+- Node.js 20+ and npm.
+- MongoDB 7+ locally, or Docker Desktop / Docker Engine with Compose.
+- For the default `-community` GraalPy/GraalJS Maven artifacts, check the GraalVM artifact license and redistribution terms before production distribution.
+
+## Configure environment
+
+Copy the root `.env.example` to `.env` and change the default MongoDB password. Compose reads root `.env` automatically. `.env` files are ignored by Git.
+
+For local backend runs, start the Compose MongoDB service with `docker compose up -d mongodb`. The default local MongoDB URI is configured in `application.yml`; if you changed the MongoDB credentials in `.env`, provide the matching `MONGODB_URI` to the backend shell. Spring Boot does not load `.env` automatically. Example PowerShell:
+
+```powershell
+$env:MONGODB_URI = 'mongodb://localhost:27017/polyglotmesh'
+$env:EXECUTION_TIMEOUT_MS = '15000'
+$env:MAX_CODE_SIZE = '50000'
+$env:MAX_OUTPUT_SIZE = '65536'
+$env:MAX_CONCURRENT_EXECUTIONS = '4'
 ```
 
-## ⚙️ Getting Started
+The backend config is in `backend/src/main/resources/application.yml`; settings have defaults except `MONGODB_URI`, which is required so a missing database configuration fails clearly at startup.
 
-### Prerequisites
+## Run locally
 
-Install the following tools before starting development:
+1. Start the local MongoDB container with `docker compose up -d mongodb` (the Compose file publishes it on `localhost:27017`).
+2. Use Java 21 for the local backend. On Windows PowerShell, select the installed Java 21 before starting Maven:
 
-- Java (GraalVM JDK compatible with your selected Spring Boot version)
-- Maven
-- Node.js and npm
-- Git
-
-### Clone Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/PolyglotMesh.git
-
-cd PolyglotMesh
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21.0.11'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
 ```
 
-### Backend Setup
+3. In `backend`, run `mvn spring-boot:run`. The default local MongoDB URI is configured; set `MONGODB_URI` only if you changed the MongoDB credentials.
+4. In `frontend`, copy `.env.example` to `.env`, then run `npm install` and `npm run dev`.
+5. Open `http://localhost:5173`.
 
-```bash
-cd backend
+Use the default `pricing.py` tab and select **Run code**. The editor submits source to `/api/v1/executions`; output and the stored execution record return from the backend.
 
-mvn clean install
+## Docker Compose
 
-mvn spring-boot:run
+```shell
+docker compose up --build
 ```
 
-### Frontend Setup
+The frontend is served at `http://localhost:5173`, the backend at `http://localhost:8080`, and MongoDB uses a persistent named volume. Compose waits for MongoDB and the backend health check before starting dependents. Override ports and execution settings in root `.env`.
 
-```bash
-cd frontend
+## REST API
 
-npm install
+All API routes use `/api/v1`.
 
-npm run dev
+| Method | Route | Description |
+|---|---|---|
+| POST | `/executions` | Execute Python or JavaScript and persist the result |
+| GET | `/executions?page=0&size=20` | Paginated execution history |
+| GET | `/executions/{id}` | Retrieve one execution |
+| POST | `/scripts` | Create a saved script |
+| GET | `/scripts?page=0&size=20` | Paginated scripts |
+| GET | `/scripts/{id}` | Retrieve one script |
+| PUT | `/scripts/{id}` | Update a script |
+| DELETE | `/scripts/{id}` | Delete a script |
+| GET | `/runtime` | Runtime, language availability, and configured limits |
+
+Execution request example:
+
+```json
+{"language":"python","code":"print('Hello PolyglotMesh')"}
 ```
 
-*Note: Backend and frontend setup commands assume the corresponding projects have been created.*
+Response includes `executionId`, `language`, `status`, `stdout`, `stderr`, `executionTimeMs`, `errorMessage`, and `createdAt`. Errors use a consistent JSON body with timestamp, HTTP status, message, request path, and optional validation errors. Unsupported languages and invalid source inputs return 400; missing resources return 404; guest failures are represented as execution responses with `ERROR` status.
 
-## 🔒 Security Considerations
+## Tests and builds
 
-Executing user-submitted code introduces security risks. The project will consider:
+Backend: `cd backend; mvn test`
 
-- Restricted host access.
-- Controlled filesystem access.
-- Execution timeouts.
-- CPU and memory limits.
-- Restricted network access.
-- Process or container-level isolation for untrusted workloads.
+Frontend: `cd frontend; npm install; npm test; npm run build`
 
-## 🗺️ Development Roadmap
+The backend tests cover language registration and real GraalJS execution/output, host visibility, and guest errors. Frontend tests cover console output and loading. Mongo CRUD/controller integration tests and full React workflow coverage remain to be expanded before a formal production release.
 
-- [ ] Initialize Spring Boot 3 backend.
-- [ ] Configure GraalVM Polyglot dependencies.
-- [ ] Implement Python code execution.
-- [ ] Implement JavaScript code execution.
-- [ ] Integrate Java execution.
-- [ ] Develop execution management service.
-- [ ] Implement execution timeout and resource controls.
-- [ ] Create REST API endpoints.
-- [ ] Initialize React frontend.
-- [ ] Integrate Monaco Editor.
-- [ ] Build multi-tab code editor.
-- [ ] Integrate frontend with backend.
-- [ ] Implement secure execution isolation.
+## Security and limitations
 
-## 📌 Project Status
+- Python and JavaScript guest code run in fresh contexts with host access, class lookup, filesystem/socket I/O, environment access, native access, and guest-created threads disabled. Output is capped and GraalVM statement limits plus request timeouts are applied.
+- Java source is limited to a validated `Main` console program and runs in a separate JVM with a heap cap, timeout, and output cap. It is not a general-purpose Java host/API runner.
+- This Community Edition setup is a same-process context restriction. It is not an absolute boundary against arbitrary malicious multi-tenant code. A timed-out task can be cancelled through context close, but production systems accepting hostile code should run each execution in an external OS/container/VM isolation boundary and impose cgroup CPU and memory limits, network policy, quotas, and process supervision. Configure Docker resource limits in deployment orchestration.
+- GraalVM's deeper isolated/untrusted sandbox policies are not available in Community Edition. CPU time and per-guest heap are not reported by this application; the UI labels them unavailable rather than displaying estimates.
+- Execution history stores capped stdout/stderr. Script and history listing APIs are paginated; current version uses repository-order paging rather than explicit sortable cursors.
+- The Java runner accepts a restricted single-file console subset. Imports, file/network access, object creation, extra methods, and loops are rejected.
+- The Java subset is a development convenience, not an OS/container security boundary for hostile code.
+- Native Image compilation and benchmark comparison are not implemented. Performance cards only show actual wall-clock run durations.
+- Authentication, tenant isolation, per-user quotas, script versioning, and execution cleanup/retention need deployment-specific implementation before exposing this service publicly.
 
-**Currently in Initial Development Phase.**
+## Troubleshooting
 
-The architecture, technology stack, and development roadmap are being established. Core execution capabilities and frontend components are planned for upcoming development.
-
-## 🤝 Contribution
-
-Contributions, suggestions, and feedback are welcome as the project evolves.
-
-## 📄 License
-
-License information will be added as the project develops.
+- **Backend exits at startup:** verify `MONGODB_URI` is set and MongoDB is reachable.
+- **Python/JavaScript is unavailable:** check Maven dependency resolution and `/api/v1/runtime` for each language's installed status.
+- **Compose cannot build:** ensure Docker has network access to Maven Central and npm registry and enough memory for the Graal language runtimes.
+- **Run reports capacity full:** lower client concurrency or raise `MAX_CONCURRENT_EXECUTIONS` and `MAX_EXECUTION_QUEUE_SIZE` after sizing the host.
+- **Execution times out:** increase `EXECUTION_TIMEOUT_MS` for trusted workloads; do not treat a larger timeout as an isolation control.
