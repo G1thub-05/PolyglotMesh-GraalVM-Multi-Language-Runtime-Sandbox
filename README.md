@@ -25,7 +25,7 @@
 ## **✨ Features**
 
 <ul>
-<li align="justify"><strong>Code workspace:</strong> Monaco Editor, Python/JavaScript/Ruby/Java tabs, file create/rename/delete/format, per-project.</li>
+<li align="justify"><strong>Code workspace:</strong> Monaco Editor, Python/JavaScript/Ruby/Java, file create/rename/delete/format, per-project.</li>
 <li align="justify"><strong>Run code:</strong> Execute supported code, inspect errors, and view execution time and available resource metrics.</li>
 <li align="justify"><strong>Saved scripts:</strong> Create, open, rename, overwrite, search, and delete reusable scripts.</li>
 <li align="justify"><strong>Execution history:</strong> Browse, filter, and delete individual runs or clear history.</li>
