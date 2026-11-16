@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./App.css";
 
 export default function App() {
 	const [code, setCode] = useState("<h1>Welcome!</h1>\n<p>Hello World</p>");
@@ -6,41 +7,41 @@ export default function App() {
 	const [output, setOutput] = useState(code);
 
 	return (
-		<div style={{ padding: "20px", fontFamily: "Arial" }}>
+		<div className="app">
 			<h1>HTML Editor</h1>
+
+			<div className="editor-header">
+				<h2>Code Editor</h2>
+			</div>
 
 			<textarea
 				value={code}
 				onChange={(e) => setCode(e.target.value)}
-				style={{width: "100%", height: "200px", padding: "10px", fontSize: "16px",}}
+				placeholder="Write your HTML code here..."
+				spellCheck={false}
 			/>
 
-			<br />
-			<br />
+			<div className="button-group">
+				<button className="run-btn" onClick={() => setOutput(code)}>
+					▶ Run Code
+				</button>
 
-			<button onClick={() => setOutput(code)}>Run Code</button>
+				<button
+					className="clear-btn"
+					onClick={() => {
+						setCode("");
+						setOutput("");
+					}}
+				>
+					Clear
+				</button>
+			</div>
 
-			<button
-				onClick={() => {
-					setCode("");
-					setOutput("");
-				}}
-			>
-				Clear
-			</button>
+			<div className="preview-header">
+				<h2>Output Preview</h2>
+			</div>
 
-			<h2>Output Preview</h2>
-
-			<iframe
-				title="HTML Preview"
-				srcDoc={output}
-				style={{
-					width: "100%",
-					height: "300px",
-					background: "white",
-					border: "1px solid gray",
-				}}
-			/>
+			<iframe title="HTML Preview" srcDoc={output} sandbox="" />
 		</div>
 	);
 }
