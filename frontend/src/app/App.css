@@ -1,8 +1,5 @@
 
-/* ================================
-   GLOBAL RESET
-================================ */
-
+/* GLOBAL RESET */
 * {
     margin: 0;
     padding: 0;
@@ -30,53 +27,89 @@ body {
     min-height: 100vh;
 }
 
-/* ================================
-   MAIN APP
-================================ */
-
+/* MAIN APP */
 .app {
-    width: 95%;
-    max-width: 1650px;
-    margin: 30px auto;
-    padding: 32px;
-
-    background: rgba(17, 28, 50, 0.92);
+    width: 96%;
+    max-width: 1750px;
+    margin: 25px auto;
+    padding: 28px;
+    background: rgba(17, 28, 50, 0.94);
     border: 1px solid rgba(148, 163, 184, 0.15);
     border-radius: 20px;
-
-    box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.04);
-
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
     backdrop-filter: blur(15px);
 }
 
-.app h1 {
-    font-size: 30px;
-    font-weight: 750;
-    letter-spacing: -0.8px;
+/* TOP HEADER */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
     margin-bottom: 30px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
 
+.top-header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
     background: linear-gradient(
         90deg,
         #38bdf8,
         #818cf8,
         #c084fc
     );
-
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 
-/* ================================
-   WORKSPACE
-================================ */
+.top-header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.header-actions button,
+.tool-btn {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #0b1426;
+    color: #e2e8f0;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.header-actions button:hover,
+.tool-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.save-status {
+    font-size: 12px;
+    color: #4ade80;
+    white-space: nowrap;
+}
+
+/* WORKSPACE */
 .workspace {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 25px;
     align-items: start;
 }
 
@@ -87,250 +120,324 @@ body {
     flex-direction: column;
 }
 
-/* ================================
-   HEADERS
-================================ */
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
 
-.editor-header,
-.preview-header {
+.panel-heading h2 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.panel-heading span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* EDITOR TOOLBAR */
+.editor-toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
-    min-height: 30px;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
 }
-
-.editor-header h2,
-.preview-header h2 {
-    font-size: 17px;
-    font-weight: 650;
-    color: #e2e8f0;
-    letter-spacing: 0.3px;
-}
-
-/* ================================
-   EDITOR TABS
-================================ */
 
 .editor-tabs {
     display: flex;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
 .editor-tabs button {
-    position: relative;
-    padding: 10px 22px;
-
+    padding: 10px 18px;
     border: 1px solid var(--border);
-    border-radius: 9px;
-
+    border-radius: 8px;
     background: #0b1426;
     color: var(--muted);
-
     cursor: pointer;
-    font-size: 13px;
-    font-weight: 650;
-
-    transition: all 0.25s ease;
-}
-
-.editor-tabs button:hover {
-    transform: translateY(-2px);
-    color: white;
-    filter: brightness(1.2);
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
 }
 
 .editor-tabs button.active {
     color: white;
     border-color: transparent;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
 }
 
-.editor-tabs button.html-tab {
+.html-tab.active {
     background: linear-gradient(135deg, #ea580c, #c2410c);
 }
 
-.editor-tabs button.css-tab {
+.css-tab.active {
     background: linear-gradient(135deg, #0284c7, #1d4ed8);
 }
 
-.editor-tabs button.js-tab {
+.js-tab.active {
     background: linear-gradient(135deg, #ca8a04, #a16207);
 }
 
-/* ================================
-   CODE EDITOR
-================================ */
+.tool-btn {
+    background: #263751;
+    white-space: nowrap;
+}
 
-.code-editor {
-    display: block;
+/* MONACO EDITOR */
+.monaco-container {
     width: 100%;
     height: 520px;
-    min-height: 520px;
-
-    padding: 20px;
-
-    resize: vertical;
-
-    background: #080f1f;
-    color: #bae6fd;
-
+    overflow: hidden;
     border: 1px solid #293b59;
     border-radius: 12px;
-
-    outline: none;
-
-    font-family: "Consolas", "Courier New", monospace;
-    font-size: 14px;
-    line-height: 1.8;
-
-    tab-size: 4;
-    caret-color: #38bdf8;
-
-    transition: all 0.25s ease;
+    background: var(--bg-editor);
 }
 
-.code-editor:focus {
+.monaco-container:focus-within {
     border-color: var(--primary);
-
-    box-shadow:
-        0 0 0 3px rgba(56, 189, 248, 0.12),
-        0 10px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
 }
 
-.code-editor::selection {
-    background: rgba(56, 189, 248, 0.3);
-}
-
-/* CUSTOM SCROLLBAR */
-
-.code-editor::-webkit-scrollbar,
-.preview-panel iframe::-webkit-scrollbar {
-    width: 8px;
-}
-
-.code-editor::-webkit-scrollbar-thumb {
-    background: #334155;
-    border-radius: 10px;
-}
-
-.code-editor::-webkit-scrollbar-thumb:hover {
-    background: #475569;
-}
-
-/* ================================
-   BUTTONS
-================================ */
-
+/* BUTTONS */
 .button-group {
     display: flex;
-    gap: 14px;
-    margin-top: 20px;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
 }
 
 .button-group button {
-    padding: 12px 25px;
-
+    padding: 12px 20px;
     border: none;
-    border-radius: 10px;
-
-    font-size: 14px;
+    border-radius: 9px;
+    font-size: 13px;
     font-weight: 700;
-
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: 0.2s;
 }
 
 .run-btn {
     background: linear-gradient(135deg, #0ea5e9, #2563eb);
     color: white;
-
     box-shadow: 0 5px 18px rgba(14, 165, 233, 0.2);
-}
-
-.run-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(14, 165, 233, 0.35);
 }
 
 .clear-btn {
     background: #263751;
-    color: #e2e8f0;
+    color: white;
     border: 1px solid #3b4c66 !important;
 }
 
-.clear-btn:hover {
-    background: #334155;
-    transform: translateY(-3px);
+.reset-btn {
+    background: #312e81;
+    color: #c7d2fe;
+    border: 1px solid #4338ca !important;
 }
 
-/* BUTTON CLICK EFFECT */
-
-.button-group button:active {
-    transform: scale(0.97);
+.button-group button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
 }
 
-/* ================================
-   PREVIEW SPACER
-================================ */
-
-.preview-spacer {
-    height: 50px;
-    flex-shrink: 0;
+.download-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
 }
 
-/* ================================
-   OUTPUT PREVIEW
-================================ */
+.download-actions button {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--muted);
+    padding: 8px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
 
-.preview-panel iframe {
-    display: block;
+.download-actions button:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* PREVIEW TOOLBAR */
+.preview-toolbar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.preview-toolbar button,
+.console-tabs button {
+    background: #0b1426;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.preview-toolbar button.selected,
+.console-tabs button.selected {
+    background: #1d4ed8;
+    border-color: #3b82f6;
+    color: white;
+}
+
+/* PREVIEW FRAME */
+.preview-frame {
     width: 100%;
     height: 520px;
-    min-height: 520px;
-
-    background: white;
-
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #0b1426;
     border: 1px solid #334155;
     border-radius: 12px;
-
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    padding: 10px;
 }
 
-/* ================================
-   RESPONSIVE DESIGN
-================================ */
+.preview-frame iframe {
+    display: block;
+    flex-shrink: 0;
+    height: 100%;
+    max-width: 100%;
+    background: white;
+    border: none;
+    border-radius: 7px;
+    transition: width 0.3s ease;
+}
 
-@media (max-width: 1000px) {
+/* CONSOLE */
+.console-panel {
+    margin-top: 20px;
+    background: #080f1f;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
 
+.console-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.console-heading h3 {
+    font-size: 13px;
+    color: #e2e8f0;
+}
+
+.console-heading button {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.console-heading button:hover {
+    color: #f87171;
+}
+
+.console-tabs {
+    display: flex;
+    gap: 7px;
+    padding: 10px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+}
+
+.console-tabs button {
+    padding: 6px 11px;
+}
+
+.console-output {
+    height: 170px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.empty-console {
+    color: #64748b;
+    font-size: 12px;
+    padding: 8px;
+}
+
+.console-line {
+    display: grid;
+    grid-template-columns: 85px 60px minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    padding: 7px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    font-size: 11px;
+}
+
+.console-line span {
+    color: #64748b;
+}
+
+.console-line strong {
+    color: #38bdf8;
+    font-size: 10px;
+}
+
+.console-line code {
+    color: #cbd5e1;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: Consolas, monospace;
+}
+
+.console-line.warn strong {
+    color: #fbbf24;
+}
+
+.console-line.error {
+    background: rgba(239, 68, 68, 0.08);
+}
+
+.console-line.error strong {
+    color: #f87171;
+}
+
+.console-line.info strong {
+    color: #818cf8;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
     .workspace {
         grid-template-columns: 1fr;
         gap: 35px;
     }
-
-    .preview-spacer {
-        display: none;
-    }
 }
 
-@media (max-width: 800px) {
-
-    .app {
-        width: 96%;
-        padding: 22px;
-    }
-
-    .code-editor,
-    .preview-panel iframe {
-        height: 420px;
-        min-height: 420px;
-    }
-}
-
-@media (max-width: 600px) {
-
+@media (max-width: 700px) {
     .app {
         width: 96%;
         margin: 12px auto;
@@ -338,44 +445,57 @@ body {
         border-radius: 14px;
     }
 
-    .app h1 {
-        font-size: 23px;
-        margin-bottom: 24px;
+    .top-header {
+        align-items: flex-start;
     }
 
-    .editor-header h2,
-    .preview-header h2 {
-        font-size: 15px;
+    .top-header h1 {
+        font-size: 24px;
     }
 
-    .editor-tabs {
-        gap: 7px;
+    .header-actions {
+        width: 100%;
     }
 
-    .editor-tabs button {
-        padding: 9px 15px;
-        font-size: 12px;
+    .header-actions button {
+        flex: 1;
     }
 
-    .code-editor {
-        height: 350px;
-        min-height: 350px;
-        padding: 14px;
-        font-size: 13px;
-    }
-
-    .preview-panel iframe {
-        height: 350px;
-        min-height: 350px;
-    }
-
-    .button-group {
-        gap: 10px;
+    .monaco-container,
+    .preview-frame {
+        height: 420px;
     }
 
     .button-group button {
         flex: 1;
-        padding: 12px 10px;
-        font-size: 13px;
+        padding: 12px 9px;
+        font-size: 12px;
+    }
+
+    .panel-heading h2 {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 450px) {
+    .editor-tabs button {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .preview-toolbar button {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .console-line {
+        grid-template-columns: 65px 45px minmax(0, 1fr);
+        gap: 5px;
+        font-size: 10px;
+    }
+
+    .download-actions button {
+        flex: 1;
+        padding: 8px;
     }
 }
