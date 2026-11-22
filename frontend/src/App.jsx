@@ -144,9 +144,16 @@ function App() {
                 </div>
 
                 {/* Bottom Pane: Console Output Window (35%) */}
-                <div style={{ flex: '0 0 35%', backgroundColor: '#181818', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-                    <div style={{ padding: '6px 16px', backgroundColor: '#252526', borderBottom: '1px solid #333', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: '#cccccc' }}>
-                        <span style={{ fontWeight: 600, letterSpacing: '0.5px' }}>CONSOLE OUTPUT</span>
+                <div style={{ flex: '0 0 35%', backgroundColor: '#181818', display: 'flex', flexDirection: 'column', overflow: 'hidden', borderTop: isError ? '2px solid #f44747' : 'none' }}>
+                    <div style={{ padding: '6px 16px', backgroundColor: isError ? '#3a1d1d' : '#252526', borderBottom: '1px solid #333', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: '#cccccc' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                            <span style={{ fontWeight: 600, letterSpacing: '0.5px' }}>CONSOLE OUTPUT</span>
+                            {isError && (
+                                <span style={{ backgroundColor: '#f44747', color: '#fff', padding: '1px 6px', borderRadius: '3px', fontSize: '10px', fontWeight: 700 }}>
+                  EXCEPTION / BLOCKED
+                </span>
+                            )}
+                        </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                             {execTime !== null && (
                                 <span style={{ color: '#4ec9b0' }}>Execution Time: <strong>{execTime} ms</strong></span>
@@ -167,7 +174,7 @@ function App() {
                             padding: '14px 16px',
                             fontFamily: 'Consolas, "Courier New", monospace',
                             fontSize: '13px',
-                            color: isError ? '#f48771' : '#d4d4d4',
+                            color: isError ? '#ff8080' : '#d4d4d4',
                             overflowY: 'auto',
                             whiteSpace: 'pre-wrap'
                         }}
