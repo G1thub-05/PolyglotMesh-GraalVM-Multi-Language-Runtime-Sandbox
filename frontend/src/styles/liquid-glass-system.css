@@ -1,0 +1,485 @@
+/* App-wide liquid glass material. Keep code/output surfaces opaque for legibility. */
+.topbar,
+.sidebar,
+.runtime-card,
+.workspace-switch,
+.editor-window,
+.console-panel,
+.metrics-panel,
+.metric-card,
+.performance-card,
+.runtime-info,
+.history-card,
+.script-card,
+.settings-card,
+.analytics-stat,
+.analytics-note,
+.app-dialog,
+.confirm-dialog,
+.project-switcher-menu,
+.project-options-menu,
+.toast-viewport .app-toast,
+.page-state,
+.empty-card {
+	backdrop-filter: blur(26px) saturate(180%) contrast(1.025);
+	-webkit-backdrop-filter: blur(26px) saturate(180%) contrast(1.025);
+	background-blend-mode: screen, normal;
+	border-top-color: #ffffff70;
+	box-shadow:
+		0 16px 38px #07111b1c,
+		inset 0 1px 0 #ffffff7a,
+		inset 0 -1px 0 #6f91a51c;
+}
+
+.topbar {
+	background-image:
+		linear-gradient(110deg, #ffffff0a, #ffffff65 24%, #ffffff0a 58%),
+		linear-gradient(180deg, #ffffff16, #d9e8f112);
+}
+.sidebar {
+	background-image:
+		linear-gradient(145deg, #ffffff10, #ffffff02 55%),
+		linear-gradient(180deg, #c9e1f00c, #ffffff03);
+}
+.runtime-card,
+.workspace-switch,
+.editor-window,
+.console-panel,
+.metrics-panel,
+.metric-card,
+.performance-card,
+.runtime-info,
+.history-card,
+.script-card,
+.settings-card,
+.analytics-stat,
+.analytics-note,
+.app-dialog,
+.confirm-dialog,
+.page-state,
+.empty-card {
+	background-image:
+		radial-gradient(ellipse at 14% 0%, #ffffff16, transparent 42%),
+		linear-gradient(145deg, #ffffff0a, #ffffff01 54%);
+	border-color: #9bc9e238;
+}
+.project-switcher-menu,
+.project-options-menu {
+	background-image:
+		linear-gradient(145deg, #ffffff21, #ffffff06 50%),
+		linear-gradient(180deg, #17232bdc, #111a22e8);
+	border-color: #c5e4f34d;
+}
+
+/* Translucent control glass, with crisp type and a polished top reflection. */
+.top-nav a,
+.side-link,
+.theme-toggle,
+.profile,
+.secondary-button,
+.toolbar-button,
+.save-button,
+.run-button,
+.add-tab,
+.card-open,
+.icon-button,
+.editor-tab,
+.project-switcher-menu button,
+.project-options-menu button,
+.search-field,
+.app-dialog-input input,
+.app-dialog-input select,
+.history-filter input {
+	backdrop-filter: blur(16px) saturate(165%);
+	-webkit-backdrop-filter: blur(16px) saturate(165%);
+	box-shadow:
+		inset 0 1px 0 #ffffff4d,
+		inset 0 -1px 0 #29465a0a;
+}
+.top-nav a:hover,
+.side-link:hover,
+.theme-toggle:hover,
+.secondary-button:hover,
+.toolbar-button:hover,
+.save-button:hover,
+.run-button:hover,
+.add-tab:hover,
+.card-open:hover,
+.icon-button:hover,
+.project-switcher-menu button:hover,
+.project-options-menu button:hover {
+	box-shadow:
+		inset 0 1px 0 #ffffff8c,
+		0 8px 18px #087ac41c;
+}
+.editor-toolbar,
+.editor-tabs,
+.editor-tab-strip,
+.editor-status,
+.console-header,
+.console-status,
+.history-toolbar,
+.history-card thead,
+.setting-row,
+.info-row,
+.comparison-row {
+	background-image: linear-gradient(180deg, #ffffff1c, #ffffff02);
+}
+.project-file-icon,
+.metric-icon,
+.perf-icon,
+.runtime-orb,
+.analytics-stat > span,
+.console-empty-icon,
+.script-lang-icon {
+	box-shadow:
+		0 5px 15px #168de21c,
+		inset 0 1px 0 #ffffff70,
+		inset 0 -2px 3px #07111b12;
+}
+.secondary-button,
+.search-field,
+.app-dialog-input input,
+.app-dialog-input select,
+.history-filter input {
+	border-color: #9bb8cc40;
+}
+
+:root:not([data-theme="light"]) .topbar,
+:root:not([data-theme="light"]) .sidebar,
+:root:not([data-theme="light"]) .runtime-card,
+:root:not([data-theme="light"]) .workspace-switch,
+:root:not([data-theme="light"]) .editor-window,
+:root:not([data-theme="light"]) .console-panel,
+:root:not([data-theme="light"]) .metrics-panel,
+:root:not([data-theme="light"]) .metric-card,
+:root:not([data-theme="light"]) .performance-card,
+:root:not([data-theme="light"]) .runtime-info,
+:root:not([data-theme="light"]) .history-card,
+:root:not([data-theme="light"]) .script-card,
+:root:not([data-theme="light"]) .settings-card,
+:root:not([data-theme="light"]) .analytics-stat,
+:root:not([data-theme="light"]) .analytics-note,
+:root:not([data-theme="light"]) .app-dialog,
+:root:not([data-theme="light"]) .confirm-dialog,
+:root:not([data-theme="light"]) .page-state,
+:root:not([data-theme="light"]) .empty-card {
+	background-color: #111b23a8;
+	border-color: #8bcaff36;
+	box-shadow:
+		0 18px 42px #02070b48,
+		inset 0 1px 0 #ffffff20,
+		inset 0 -1px 0 #00000024;
+}
+:root:not([data-theme="light"]) .topbar {
+	background-color: #111b23a6;
+}
+:root:not([data-theme="light"]) .sidebar {
+	background-color: #0f1820ba;
+}
+:root:not([data-theme="light"]) .metric-card {
+	background-color: #192630b0;
+}
+:root:not([data-theme="light"]) .performance-card,
+:root:not([data-theme="light"]) .runtime-info {
+	background-color: #151f27b5;
+}
+:root:not([data-theme="light"]) .secondary-button,
+:root:not([data-theme="light"]) .search-field,
+:root:not([data-theme="light"]) .app-dialog-input input,
+:root:not([data-theme="light"]) .app-dialog-input select,
+:root:not([data-theme="light"]) .history-filter input {
+	background-color: #14212ab5;
+	border-color: #8bcaff38;
+}
+:root:not([data-theme="light"]) .project-switcher-menu,
+:root:not([data-theme="light"]) .project-options-menu {
+	background-color: #101b24ed;
+}
+
+:root[data-theme="light"] .topbar,
+:root[data-theme="light"] .sidebar,
+:root[data-theme="light"] .runtime-card,
+:root[data-theme="light"] .workspace-switch,
+:root[data-theme="light"] .editor-window,
+:root[data-theme="light"] .console-panel,
+:root[data-theme="light"] .metrics-panel,
+:root[data-theme="light"] .metric-card,
+:root[data-theme="light"] .performance-card,
+:root[data-theme="light"] .runtime-info,
+:root[data-theme="light"] .history-card,
+:root[data-theme="light"] .script-card,
+:root[data-theme="light"] .settings-card,
+:root[data-theme="light"] .analytics-stat,
+:root[data-theme="light"] .analytics-note,
+:root[data-theme="light"] .app-dialog,
+:root[data-theme="light"] .confirm-dialog,
+:root[data-theme="light"] .page-state,
+:root[data-theme="light"] .empty-card {
+	background-color: #ffffff9c;
+	border-color: #b8ccda8a;
+	box-shadow:
+		0 14px 34px #24384a14,
+		inset 0 1px 0 #ffffffd9,
+		inset 0 -1px 0 #8da8ba20;
+}
+:root[data-theme="light"] .topbar {
+	background-color: #ffffffa8;
+}
+:root[data-theme="light"] .sidebar {
+	background-color: #f5f8fad1;
+}
+:root[data-theme="light"] .metric-card {
+	background-color: #f6fafcd1;
+}
+:root[data-theme="light"] .performance-card,
+:root[data-theme="light"] .runtime-info {
+	background-color: #ffffffa8;
+}
+:root[data-theme="light"] .secondary-button,
+:root[data-theme="light"] .search-field,
+:root[data-theme="light"] .app-dialog-input input,
+:root[data-theme="light"] .app-dialog-input select,
+:root[data-theme="light"] .history-filter input {
+	background-color: #ffffffa8;
+	border-color: #b8ccda8a;
+	box-shadow:
+		inset 0 1px 0 #ffffffed,
+		inset 0 -1px 0 #8da8ba18,
+		0 3px 10px #24384a08;
+}
+:root[data-theme="light"] .project-switcher-menu,
+:root[data-theme="light"] .project-options-menu {
+	background-image:
+		linear-gradient(145deg, #ffffffa8, #ffffff55 48%), #ffffffed;
+	border-color: #b8ccdaaa;
+	box-shadow:
+		0 18px 40px #24384a20,
+		inset 0 1px #ffffff;
+}
+:root[data-theme="light"] .editor-toolbar,
+:root[data-theme="light"] .editor-tabs,
+:root[data-theme="light"] .editor-tab-strip,
+:root[data-theme="light"] .editor-status,
+:root[data-theme="light"] .console-header,
+:root[data-theme="light"] .console-status,
+:root[data-theme="light"] .history-toolbar,
+:root[data-theme="light"] .history-card thead {
+	background-image: linear-gradient(180deg, #ffffffa3, #eef4f870);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	.topbar,
+	.sidebar,
+	.runtime-card,
+	.workspace-switch,
+	.editor-window,
+	.console-panel,
+	.metrics-panel,
+	.metric-card,
+	.performance-card,
+	.runtime-info,
+	.history-card,
+	.script-card,
+	.settings-card,
+	.analytics-stat,
+	.analytics-note,
+	.app-dialog,
+	.confirm-dialog,
+	.project-switcher-menu,
+	.project-options-menu {
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}
+
+/* Make the material visibly read as glass even on the light dashboard. */
+.content-area::before {
+	z-index: 0;
+	background:
+		radial-gradient(ellipse at 76% 10%, #269be33d, transparent 34%),
+		radial-gradient(ellipse at 14% 75%, #35c6ab22, transparent 33%),
+		radial-gradient(ellipse at 54% 44%, #617ed321, transparent 54%),
+		repeating-linear-gradient(
+			132deg,
+			transparent 0 73px,
+			#ffffff0b 74px,
+			transparent 75px 148px
+		);
+}
+.content-area::after {
+	z-index: 0;
+	opacity: 0.9;
+}
+.content-area > * {
+	position: relative;
+	z-index: 1;
+}
+
+:root[data-theme="light"] .content-area::before {
+	background:
+		radial-gradient(ellipse at 76% 10%, #319edc48, transparent 35%),
+		radial-gradient(ellipse at 14% 75%, #43bda333, transparent 34%),
+		radial-gradient(ellipse at 54% 44%, #718bd32b, transparent 54%),
+		repeating-linear-gradient(
+			132deg,
+			transparent 0 73px,
+			#ffffff65 74px,
+			transparent 75px 148px
+		);
+}
+:root[data-theme="light"] .content-area::after {
+	background: repeating-radial-gradient(
+		circle at center,
+		transparent 0 31px,
+		#1476a729 32px 33px,
+		transparent 34px 62px
+	);
+}
+:root[data-theme="light"] .topbar {
+	background-color: #eef6f9b8;
+}
+:root[data-theme="light"] .sidebar {
+	background-color: #e8f0f4c4;
+}
+:root[data-theme="light"] .runtime-card,
+:root[data-theme="light"] .workspace-switch,
+:root[data-theme="light"] .editor-window,
+:root[data-theme="light"] .console-panel,
+:root[data-theme="light"] .metrics-panel,
+:root[data-theme="light"] .metric-card,
+:root[data-theme="light"] .performance-card,
+:root[data-theme="light"] .runtime-info,
+:root[data-theme="light"] .history-card,
+:root[data-theme="light"] .script-card,
+:root[data-theme="light"] .settings-card,
+:root[data-theme="light"] .analytics-stat,
+:root[data-theme="light"] .analytics-note,
+:root[data-theme="light"] .app-dialog,
+:root[data-theme="light"] .confirm-dialog,
+:root[data-theme="light"] .page-state,
+:root[data-theme="light"] .empty-card {
+	background-color: #e9f3f8c4;
+	background-image:
+		radial-gradient(ellipse at 12% 0%, #ffffffd9, transparent 39%),
+		linear-gradient(145deg, #edf7fbd6, #dceaf2a8 58%, #f8fbfbc4);
+	border-color: #91b6cbad;
+	box-shadow:
+		0 16px 34px #1c4c681c,
+		0 0 22px #298fc31b,
+		inset 0 1px 0 #ffffff,
+		inset 0 -1px 0 #7494a53d;
+}
+:root[data-theme="light"] .metric-card {
+	background-color: #edf6fae0;
+}
+:root[data-theme="light"] .project-switcher-menu,
+:root[data-theme="light"] .project-options-menu {
+	background-color: #e9f3f8e8;
+	background-image: linear-gradient(
+		145deg,
+		#ffffffed,
+		#e5f0f6e8 54%,
+		#ffffffd9
+	);
+	border-color: #91b6cbcc;
+	box-shadow:
+		0 20px 42px #1c4c682b,
+		inset 0 1px #ffffff;
+}
+:root[data-theme="light"] .top-nav a.active,
+:root[data-theme="light"] .theme-toggle,
+:root[data-theme="light"] .secondary-button,
+:root[data-theme="light"] .toolbar-button,
+:root[data-theme="light"] .save-button,
+:root[data-theme="light"] .run-button,
+:root[data-theme="light"] .add-tab,
+:root[data-theme="light"] .card-open,
+:root[data-theme="light"] .icon-button {
+	box-shadow:
+		0 5px 12px #1c4c681a,
+		inset 0 1px 0 #ffffffd9,
+		inset 0 -1px 0 #7494a52b;
+}
+
+/* Stronger refraction layer: makes the glass visible against the pale app canvas. */
+:root[data-theme="light"] .content-area::before {
+	background:
+		radial-gradient(ellipse at 78% 10%, #62b4e85c, transparent 36%),
+		radial-gradient(ellipse at 18% 66%, #65ccb74a, transparent 38%),
+		radial-gradient(ellipse at 52% 44%, #9ca8df30, transparent 58%),
+		linear-gradient(128deg, transparent 20%, #ffffff45 47%, transparent 65%);
+}
+:root[data-theme="light"] .content-area::after {
+	width: min(44vw, 560px);
+	height: min(44vw, 560px);
+	top: 8%;
+	right: 1%;
+	background: repeating-radial-gradient(
+		circle at center,
+		transparent 0 34px,
+		#2b84ac38 35px 36px,
+		transparent 37px 68px
+	);
+}
+:root[data-theme="light"] .runtime-card,
+:root[data-theme="light"] .workspace-switch,
+:root[data-theme="light"] .editor-window,
+:root[data-theme="light"] .console-panel,
+:root[data-theme="light"] .metrics-panel,
+:root[data-theme="light"] .metric-card,
+:root[data-theme="light"] .performance-card,
+:root[data-theme="light"] .runtime-info,
+:root[data-theme="light"] .history-card,
+:root[data-theme="light"] .script-card,
+:root[data-theme="light"] .settings-card,
+:root[data-theme="light"] .analytics-stat,
+:root[data-theme="light"] .analytics-note,
+:root[data-theme="light"] .app-dialog,
+:root[data-theme="light"] .confirm-dialog,
+:root[data-theme="light"] .page-state,
+:root[data-theme="light"] .empty-card {
+	background-color: #d8eaf4a8;
+	background-image:
+		radial-gradient(ellipse at 12% 0%, #ffffffed, transparent 40%),
+		linear-gradient(145deg, #f2faffc9, #cfe3ef9c 57%, #edf7fbbb);
+	border-color: #78a9c4bf;
+	box-shadow:
+		0 18px 36px #1b496425,
+		0 0 26px #3496c425,
+		inset 0 1px 0 #ffffff,
+		inset 0 -1px 0 #59829c55;
+}
+:root[data-theme="light"] .metric-card {
+	background-color: #e3f0f6c4;
+}
+:root[data-theme="light"] .topbar {
+	background-color: #eaf4f8c7;
+}
+:root[data-theme="light"] .sidebar {
+	background-color: #e4eef3d6;
+}
+:root[data-theme="light"] .project-switcher-menu,
+:root[data-theme="light"] .project-options-menu {
+	background-color: #e5f1f7f0;
+	background-image: linear-gradient(
+		145deg,
+		#ffffffed,
+		#d9eaf3f0 54%,
+		#ffffffdf
+	);
+	border-color: #78a9c4d9;
+	box-shadow:
+		0 22px 44px #1b496430,
+		inset 0 1px #ffffff;
+}
+:root[data-theme="light"] .editor-toolbar,
+:root[data-theme="light"] .editor-tabs,
+:root[data-theme="light"] .editor-tab-strip,
+:root[data-theme="light"] .editor-status,
+:root[data-theme="light"] .console-header,
+:root[data-theme="light"] .console-status,
+:root[data-theme="light"] .history-toolbar,
+:root[data-theme="light"] .history-card thead {
+	background-image: linear-gradient(180deg, #ffffffbb, #dceaf2b0);
+}

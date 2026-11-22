@@ -1,0 +1,172 @@
+/* Shared, restrained depth treatment for the whole dashboard. */
+:root {
+	--depth-shadow: 0 8px 22px #02070b30, 0 2px 5px #02070b20;
+	--depth-hover: 0 13px 28px #02070b40, 0 4px 8px #02070b26;
+	--depth-inset: inset 0 1px 0 #ffffff12, inset 0 -1px 0 #00000018;
+	--depth-edge: #b9e3ff20;
+}
+:root[data-theme="light"] {
+	--depth-shadow: 0 8px 20px #26384a12, 0 2px 5px #26384a0a;
+	--depth-hover: 0 13px 26px #26384a1b, 0 4px 8px #26384a0d;
+	--depth-inset: inset 0 1px 0 #ffffff, inset 0 -1px 0 #dce3e980;
+	--depth-edge: #ffffff;
+}
+
+.topbar,
+.sidebar,
+.runtime-card,
+.workspace-switch,
+.editor-window,
+.console-panel,
+.metrics-panel,
+.metric-card,
+.performance-card,
+.runtime-info,
+.history-card,
+.script-card,
+.settings-card,
+.analytics-stat,
+.analytics-note,
+.app-dialog,
+.confirm-dialog,
+.project-switcher-menu,
+.project-options-menu {
+	box-shadow: var(--depth-shadow), var(--depth-inset);
+	transition:
+		box-shadow 180ms ease,
+		transform 180ms ease,
+		border-color 180ms ease;
+}
+
+.editor-window,
+.console-panel,
+.metrics-panel,
+.metric-card,
+.performance-card,
+.runtime-info,
+.history-card,
+.script-card,
+.settings-card,
+.analytics-stat,
+.workspace-switch,
+.runtime-card,
+.app-dialog,
+.confirm-dialog {
+	border-top-color: var(--depth-edge);
+}
+
+.metric-card,
+.performance-card,
+.runtime-info,
+.script-card,
+.settings-card,
+.analytics-stat,
+.workspace-switch,
+.runtime-card {
+	background-image: linear-gradient(145deg, #ffffff08, transparent 52%);
+}
+:root[data-theme="light"] .metric-card,
+:root[data-theme="light"] .performance-card,
+:root[data-theme="light"] .runtime-info,
+:root[data-theme="light"] .script-card,
+:root[data-theme="light"] .settings-card,
+:root[data-theme="light"] .analytics-stat,
+:root[data-theme="light"] .workspace-switch,
+:root[data-theme="light"] .runtime-card {
+	background-image: linear-gradient(
+		145deg,
+		#ffffffb8,
+		#f5f8fb40 60%,
+		transparent
+	);
+}
+
+.top-nav a,
+.side-link,
+.theme-toggle,
+.secondary-button,
+.toolbar-button,
+.save-button,
+.run-button,
+.add-tab,
+.card-open,
+.icon-button,
+.app-dialog-actions button,
+.confirm-dialog-actions button {
+	transition:
+		transform 150ms ease,
+		box-shadow 180ms ease,
+		filter 150ms ease,
+		background-color 150ms ease;
+}
+.top-nav a:hover,
+.theme-toggle:hover,
+.secondary-button:hover,
+.toolbar-button:hover,
+.save-button:hover,
+.run-button:hover,
+.add-tab:hover,
+.card-open:hover,
+.icon-button:hover,
+.app-dialog-actions button:hover:not(:disabled),
+.confirm-dialog-actions button:hover:not(:disabled) {
+	transform: translateY(-1px);
+}
+.top-nav a.active,
+.side-link.active,
+.theme-toggle,
+.secondary-button,
+.toolbar-button,
+.save-button,
+.run-button,
+.add-tab,
+.card-open,
+.app-dialog-actions button,
+.confirm-dialog-actions button {
+	box-shadow:
+		0 3px 7px #00000014,
+		inset 0 1px 0 #ffffff40,
+		inset 0 -1px 0 #00000010;
+}
+.run-button,
+.toolbar-button,
+.save-button {
+	text-shadow: 0 1px 1px #001a2c44;
+}
+.top-nav a:active,
+.side-link:active,
+.theme-toggle:active,
+.secondary-button:active,
+.toolbar-button:active,
+.save-button:active,
+.run-button:active,
+.add-tab:active,
+.card-open:active,
+.icon-button:active {
+	transform: translateY(1px);
+	box-shadow: inset 0 2px 5px #00000020;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.metric-card:hover,
+	.performance-card:hover,
+	.runtime-info:hover,
+	.history-card:hover,
+	.script-card:hover,
+	.settings-card:hover,
+	.analytics-stat:hover,
+	.workspace-switch:hover,
+	.runtime-card:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--depth-hover), var(--depth-inset);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+}

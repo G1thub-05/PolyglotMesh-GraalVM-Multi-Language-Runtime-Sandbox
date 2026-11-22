@@ -1,0 +1,128 @@
+.topbar,
+.sidebar,
+.runtime-card,
+.sidebar-footer,
+.analytics-note,
+.editor-window,
+.console-panel,
+.metrics-panel,
+.history-card,
+.script-card,
+.settings-card,
+.analytics-stat,
+.performance-card,
+.runtime-info,
+.project-switcher-menu,
+.project-options-menu {
+	backdrop-filter: blur(16px) saturate(135%);
+}
+.topbar {
+	background: linear-gradient(
+		180deg,
+		rgba(22, 32, 39, 0.9),
+		rgba(10, 15, 18, 0.78)
+	);
+	border-bottom: 0;
+	box-shadow:
+		0 12px 34px #04090d70,
+		0 2px 22px #65bfff20,
+		inset 0 1px 0 #ffffff16,
+		inset 0 -1px 0 #74bcef1f;
+}
+.sidebar {
+	background: rgba(12, 18, 22, 0.82);
+}
+.runtime-card {
+	background: linear-gradient(150deg, #161e24d9, #12181dd9);
+	border-color: #72b0dc35;
+}
+.editor-window,
+.console-panel,
+.metrics-panel,
+.runtime-card,
+.analytics-note,
+.history-card,
+.script-card,
+.settings-card,
+.analytics-stat,
+.performance-card,
+.runtime-info {
+	background: rgba(16, 22, 27, 0.78);
+	border-color: #7bc8ff38;
+	box-shadow:
+		0 10px 32px #04090d38,
+		0 0 28px #6cc2ff18;
+}
+.script-card,
+.history-card,
+.settings-card,
+.analytics-stat {
+	background: linear-gradient(140deg, #141b20e8, #10161ae8);
+}
+.performance-card,
+.runtime-info {
+	background: rgba(18, 24, 29, 0.78);
+}
+.analytics-note {
+	background: rgba(21, 31, 39, 0.78);
+	border-color: #7cc8ff32;
+}
+:root:not([data-theme="light"]) .side-link.active {
+	box-shadow:
+		inset 2px 0 #35b8ff,
+		inset 0 1px #ffffff10,
+		0 0 20px #007acc32;
+}
+:root:not([data-theme="light"]) .editor-window:focus-within,
+:root:not([data-theme="light"]) .history-card:hover,
+:root:not([data-theme="light"]) .settings-card:hover,
+:root:not([data-theme="light"]) .analytics-stat:hover,
+:root:not([data-theme="light"]) .script-card:hover {
+	border-color: #86cdff70;
+	box-shadow:
+		0 12px 34px #04090d48,
+		0 0 30px #6cc2ff2b;
+}
+:root:not([data-theme="light"]) .run-button {
+	box-shadow:
+		0 0 20px #5cb6f64a,
+		0 5px 18px #0004;
+}
+:root:not([data-theme="light"]) .project-file-icon,
+:root:not([data-theme="light"]) .console-empty-icon,
+:root:not([data-theme="light"]) .metric-icon,
+:root:not([data-theme="light"]) .perf-icon {
+	box-shadow:
+		inset 0 0 14px #7ac8ff12,
+		0 0 18px #6cc2ff1c;
+}
+.top-nav a {
+	gap: 8px;
+}
+.top-nav a svg {
+	opacity: 0.82;
+}
+.top-nav a.active svg {
+	filter: drop-shadow(0 0 6px #81caff99);
+}
+.theme-toggle {
+	min-height: 34px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	padding: 0 10px;
+	border: 1px solid #30424e;
+	border-radius: 9px;
+	background: #151d22a8;
+	color: #b5e0ff;
+	font-size: 10px;
+	font-weight: 600;
+	box-shadow:
+		inset 0 0 12px #7ac8ff0b,
+		0 0 14px #70c3ff10;
+}
+.theme-toggle:hover {
+	border-color: #6298bf;
+	box-shadow: 0 0 16px #79c7ff32;
+}
