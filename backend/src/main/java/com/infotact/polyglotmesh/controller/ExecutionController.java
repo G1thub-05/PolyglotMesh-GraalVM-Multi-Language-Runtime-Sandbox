@@ -24,4 +24,9 @@ public class ExecutionController {
         // Wraps the execution result in a WebFlux Mono for reactive, non-blocking response
         return Mono.just(executionService.executeCode(request));
     }
+
+    @GetMapping("/audit")
+    public Mono<CodeResponse> runPolyglotAudit() {
+        return Mono.just(executionService.runPolyglotMemoryAudit());
+    }
 }

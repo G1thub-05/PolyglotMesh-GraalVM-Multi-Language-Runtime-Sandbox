@@ -68,6 +68,30 @@ function App() {
             setIsRunning(false);
         }
     };
+    const handleRunAudit = async () => {
+        setIsRunning(true);
+        setIsError(false);
+        setConsoleOutput('Running JVM Shared-Memory HashMap Audit (Java <-> Python)...');
+        setExecTime(null);
+
+        try {
+            const response = await fetch('http://localhost:8080/api/audit');
+            const data = await response.json();
+            setExecTime(data.executionTimeMs);
+            if (data.error) {
+                setIsError(true);
+                setConsoleOutput(data.error);
+            } else {
+                setIsError(false);
+                setConsoleOutput(data.output);
+            }
+        } catch (err) {
+            setIsError(true);
+            setConsoleOutput(`Audit Connection Error: ${err.message}`);
+        } finally {
+            setIsRunning(false);
+        }
+    };
 
     return (
         <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: '#1e1e1e', color: '#ffffff', fontFamily: 'Segoe UI, sans-serif' }}>
@@ -77,8 +101,22 @@ function App() {
                     <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 600 }}>PolyglotMesh IDE</h2>
                     <span style={{ fontSize: '11px', backgroundColor: '#007acc', padding: '2px 8px', borderRadius: '4px' }}>GraalVM 23.1</span>
                 </div>
-                <span style={{ fontSize: '12px', color: '#9cdcfe' }}>Zero-Overhead JVM Sandbox</span>
-            </header>
+                <button
+                    onClick={handleRunAudit}
+                    disabled={isRunning}
+                    style={{
+                        padding: '6px 14px',
+                        backgroundColor: '#0e639c',
+                        color: '#ffffff',
+                        border: '1px solid #1177bb',
+                        borderRadius: '4px',
+                        cursor: isRunning ? 'not-allowed' : 'pointer',
+                        fontSize: '12px',
+                        fontWeight: 600
+                    }}
+                >
+                    ⚡ Run Memory Audit (Java ↔ Python)
+                </button>            </header>
 
             {/* Language Tabs & Run Button Bar */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#2d2d2d', borderBottom: '1px solid #333', paddingRight: '16px' }}>

@@ -82,4 +82,52 @@ public class PolyglotExecutionService {
         }
         return sb.toString();
     }
+    public CodeResponse runPolyglotMemoryAudit() {
+        long startTime = System.currentTimeMillis();
+
+        // Host Java HashMap created in JVM heap
+        java.util.Map<String, Object> pricingContext = new java.util.HashMap<>();
+        pricingContext.put("basePrice", 1000.0);
+        pricingContext.put("demandMultiplier", 1.25);
+        pricingContext.put("region", "IN-WEST");
+
+        String pythonPricingEngine = """
+                # Directly mutating Java HashMap in shared JVM memory (Zero Serialization)
+                base = pricing_data.get('basePrice')
+                mult = pricing_data.get('demandMultiplier')
+                final_price = base * mult
+                pricing_data.put('finalPrice', final_price)
+                pricing_data.put('processedBy', 'GraalPy-Truffle-Engine')
+                """;
+
+        try (Context context = Context.newBuilder("python")
+                .allowHostAccess(org.graalvm.polyglot.HostAccess.ALL) // Required for Java Map interop
+                .build()) {
+
+            // Bind Java HashMap directly into Python global scope
+            context.getBindings("python").putMember("pricing_data", pricingContext);
+            context.eval("python", pythonPricingEngine);
+
+            long executionTime = System.currentTimeMillis() - startTime;
+            String auditSummary = String.format(
+                    "Polyglot Zero-Serialization Audit Passed!\n" +
+                            "Shared Java HashMap State after Python Mutation:\n" +
+                            "  • Region: %s\n" +
+                            "  • Base Price: %.2f\n" +
+                            "  • Demand Multiplier: %.2fx\n" +
+                            "  • Calculated Final Price: %.2f\n" +
+                            "  • Engine: %s",
+                    pricingContext.get("region"),
+                    pricingContext.get("basePrice"),
+                    pricingContext.get("demandMultiplier"),
+                    pricingContext.get("finalPrice"),
+                    pricingContext.get("processedBy")
+            );
+            return new CodeResponse(auditSummary, "", executionTime);
+
+        } catch (Exception e) {
+            long executionTime = System.currentTimeMillis() - startTime;
+            return new CodeResponse("", "Polyglot Audit Failed: " + e.getMessage(), executionTime);
+        }
+    }
 }
