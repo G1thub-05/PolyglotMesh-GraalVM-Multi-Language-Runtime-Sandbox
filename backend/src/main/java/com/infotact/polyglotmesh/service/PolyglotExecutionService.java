@@ -2,7 +2,9 @@ package com.infotact.polyglotmesh.service;
 
 import com.infotact.polyglotmesh.dto.CodeRequest;
 import com.infotact.polyglotmesh.dto.CodeResponse;
+import jakarta.annotation.PostConstruct;
 import org.graalvm.polyglot.Context;
+import org.graalvm.polyglot.Engine;
 import org.graalvm.polyglot.PolyglotException;
 import org.springframework.stereotype.Service;
 
@@ -12,8 +14,23 @@ import java.util.concurrent.*;
 @Service
 public class PolyglotExecutionService {
 
-    private static final long TIMEOUT_SECONDS = 5;
+    private static final long TIMEOUT_SECONDS = 10;
     private final ScheduledExecutorService watchdogExecutor = Executors.newScheduledThreadPool(2);
+
+    // Shared GraalVM Engine for sub-millisecond warm execution & code caching
+    private final Engine sharedEngine = Engine.newBuilder()
+            .option("engine.WarnInterpreterOnly", "false")
+            .build();
+
+    @PostConstruct
+    public void warmUpRuntimes() {
+        // Pre-warm Python and JS engines on server startup so first user request is instant
+        try (Context ctx = Context.newBuilder("python", "js").engine(sharedEngine).build()) {
+            ctx.eval("python", "1 + 1");
+            ctx.eval("js", "1 + 1");
+        } catch (Exception ignored) {
+        }
+    }
 
     public CodeResponse executeCode(CodeRequest request) {
         long startTime = System.currentTimeMillis();
@@ -26,12 +43,12 @@ public class PolyglotExecutionService {
         ByteArrayOutputStream errorStream = new ByteArrayOutputStream();
 
         Context context = Context.newBuilder(request.language())
-                .allowAllAccess(false) // Strictly blocks OS, file system, network, and host reflection
+                .engine(sharedEngine) // Uses the pre-warmed shared engine
+                .allowAllAccess(false)
                 .out(outputStream)
                 .err(errorStream)
                 .build();
 
-        // Watchdog timer to forcefully cancel infinite loops after TIMEOUT_SECONDS
         ScheduledFuture<?> timeoutTask = watchdogExecutor.schedule(() -> {
             try {
                 context.close(true);
@@ -72,7 +89,6 @@ public class PolyglotExecutionService {
             }
         }
     }
-
     private String formatPolyglotError(PolyglotException e) {
         StringBuilder sb = new StringBuilder();
         sb.append("[Sandbox Exception] ").append(e.getMessage());
