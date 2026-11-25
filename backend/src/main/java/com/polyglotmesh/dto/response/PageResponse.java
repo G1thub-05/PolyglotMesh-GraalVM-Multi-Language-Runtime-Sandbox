@@ -1,0 +1,5 @@
+package com.polyglotmesh.dto.response;
+
+import java.util.List;
+
+public record PageResponse<T>(List<T> items, long page, long size, long totalItems, long totalPages) { }
