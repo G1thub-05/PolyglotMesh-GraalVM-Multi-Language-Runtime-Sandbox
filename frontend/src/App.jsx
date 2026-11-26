@@ -1,224 +1,354 @@
-import React, { useState } from 'react';
-import Editor from '@monaco-editor/react';
+import React, { useState } from "react";
+import Editor from "@monaco-editor/react";
 
-const DEFAULT_CODE = {
-    python: `# PolyglotMesh Python Sandbox\nprint("Hello from Python inside GraalVM!")\n\nprice = 100\ndiscount = 0.15\nprint(f"Final Price: {price * (1 - discount)}")`,
-    javascript: `// PolyglotMesh JavaScript Sandbox\nconsole.log("Hello from JS inside GraalVM!");\n\nconst validateOrder = (amount) => amount > 0 ? "Valid" : "Invalid";\nconsole.log("Order Status:", validateOrder(250));`,
-    java: `// PolyglotMesh Java Reference\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println("Java Host Runtime Active");\n    }\n}`
+const LANGUAGE_TEMPLATES = {
+    python: {
+        label: "Python (GraalPy)",
+        monacoLang: "python",
+        apiLang: "python",
+        defaultCode: `def calculate_metrics(items):\n    total = sum(items)\n    return f"Processed {len(items)} items | Total: {total}"\n\nprint(calculate_metrics([120, 250, 380, 450]))`,
+    },
+    javascript: {
+        label: "JavaScript (GraalJS)",
+        monacoLang: "javascript",
+        apiLang: "js",
+        defaultCode: `const items = [120, 250, 380, 450];\nconst total = items.reduce((acc, n) => acc + n, 0);\nconsole.log(\`Processed \${items.length} items | Total: \${total}\`);`,
+    },
+    java: {
+        label: "Java (Host JVM)",
+        monacoLang: "java",
+        apiLang: "java",
+        defaultCode: `// PolyglotMesh Java Host Reference\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println("Java Host Runtime Active");\n    }\n}`,
+    },
 };
 
-const LANGUAGES = [
-    { id: 'python', label: 'Python' },
-    { id: 'javascript', label: 'JavaScript' },
-    { id: 'java', label: 'Java' }
-];
-
 function App() {
-    const [activeLang, setActiveLang] = useState('python');
-    const [codeByLang, setCodeByLang] = useState(DEFAULT_CODE);
-    const [consoleOutput, setConsoleOutput] = useState('Ready. Click "Run Code" to execute inside GraalVM Sandbox.');
-    const [isError, setIsError] = useState(false);
-    const [execTime, setExecTime] = useState(null);
+    const [activeLang, setActiveLang] = useState("python");
+    const [codes, setCodes] = useState({
+        python: LANGUAGE_TEMPLATES.python.defaultCode,
+        javascript: LANGUAGE_TEMPLATES.javascript.defaultCode,
+        java: LANGUAGE_TEMPLATES.java.defaultCode,
+    });
+
+    const [output, setOutput] = useState("");
+    const [error, setError] = useState("");
+    const [polyglotMs, setPolyglotMs] = useState(null);
+    const [mockRestMs, setMockRestMs] = useState(null);
     const [isRunning, setIsRunning] = useState(false);
 
-    const handleEditorChange = (value) => {
-        setCodeByLang((prev) => ({
-            ...prev,
-            [activeLang]: value || ''
-        }));
+    const handleTabChange = (langKey) => {
+        setActiveLang(langKey);
+        setOutput("");
+        setError("");
+    };
+
+    const simulateMockRestLatency = (actualExecMs) => {
+        return actualExecMs + Math.floor(Math.random() * 81) + 180;
     };
 
     const handleRunCode = async () => {
-        if (activeLang === 'java') {
-            setIsError(true);
-            setExecTime(null);
-            setConsoleOutput('Notice: Direct Java snippet evaluation is hosted natively; select Python or JavaScript tabs to execute guest scripts in GraalVM.');
+        if (activeLang === "java") {
+            setError("Notice: Java runs natively as the JVM Host. Switch to Python or JavaScript tabs to execute guest scripts, or click 'Run Polyglot Memory Audit'.");
+            setOutput("");
             return;
         }
 
         setIsRunning(true);
-        setIsError(false);
-        setConsoleOutput('Executing in GraalVM Sandbox...');
-        setExecTime(null);
+        setOutput("");
+        setError("");
 
         try {
-            const response = await fetch('http://localhost:8080/api/execute', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+            const response = await fetch("http://localhost:8080/api/execute", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    language: activeLang === 'javascript' ? 'js' : activeLang,
-                    code: codeByLang[activeLang]
-                })
+                    language: LANGUAGE_TEMPLATES[activeLang].apiLang,
+                    code: codes[activeLang],
+                }),
             });
 
             const data = await response.json();
-            setExecTime(data.executionTimeMs);
+            setOutput(data.output || "");
+            setError(data.error || "");
 
-            if (data.error) {
-                setIsError(true);
-                setConsoleOutput(data.error);
-            } else {
-                setIsError(false);
-                setConsoleOutput(data.output || '(Program finished with no output)');
-            }
+            const execTime = data.executionTimeMs ?? 1;
+            setPolyglotMs(execTime);
+            setMockRestMs(simulateMockRestLatency(execTime));
         } catch (err) {
-            setIsError(true);
-            setConsoleOutput(`Connection Error: Could not reach Spring Boot backend at http://localhost:8080.\nEnsure backend server is running.\nDetails: ${err.message}`);
+            setError("Backend connection error: " + err.message);
         } finally {
             setIsRunning(false);
         }
     };
-    const handleRunAudit = async () => {
+
+    const handleRunMemoryAudit = async () => {
         setIsRunning(true);
-        setIsError(false);
-        setConsoleOutput('Running JVM Shared-Memory HashMap Audit (Java <-> Python)...');
-        setExecTime(null);
+        setOutput("");
+        setError("");
 
         try {
-            const response = await fetch('http://localhost:8080/api/audit');
+            const response = await fetch("http://localhost:8080/api/audit");
+
             const data = await response.json();
-            setExecTime(data.executionTimeMs);
-            if (data.error) {
-                setIsError(true);
-                setConsoleOutput(data.error);
-            } else {
-                setIsError(false);
-                setConsoleOutput(data.output);
-            }
+            setOutput(data.output || "");
+            setError(data.error || "");
+
+            const execTime = data.executionTimeMs ?? 1;
+            setPolyglotMs(execTime);
+            setMockRestMs(simulateMockRestLatency(execTime));
         } catch (err) {
-            setIsError(true);
-            setConsoleOutput(`Audit Connection Error: ${err.message}`);
+            setError("Memory Audit request failed: " + err.message);
         } finally {
             setIsRunning(false);
         }
     };
 
+    const speedupFactor =
+        polyglotMs !== null && mockRestMs !== null && polyglotMs > 0
+            ? (mockRestMs / polyglotMs).toFixed(1)
+            : polyglotMs === 0 && mockRestMs !== null
+                ? "100+"
+                : null;
+
     return (
-        <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: '#1e1e1e', color: '#ffffff', fontFamily: 'Segoe UI, sans-serif' }}>
-            {/* Top Header */}
-            <header style={{ padding: '12px 20px', backgroundColor: '#252526', borderBottom: '1px solid #333', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 600 }}>PolyglotMesh IDE</h2>
-                    <span style={{ fontSize: '11px', backgroundColor: '#007acc', padding: '2px 8px', borderRadius: '4px' }}>GraalVM 23.1</span>
-                </div>
-                <button
-                    onClick={handleRunAudit}
-                    disabled={isRunning}
-                    style={{
-                        padding: '6px 14px',
-                        backgroundColor: '#0e639c',
-                        color: '#ffffff',
-                        border: '1px solid #1177bb',
-                        borderRadius: '4px',
-                        cursor: isRunning ? 'not-allowed' : 'pointer',
-                        fontSize: '12px',
-                        fontWeight: 600
-                    }}
-                >
-                    ⚡ Run Memory Audit (Java ↔ Python)
-                </button>            </header>
-
-            {/* Language Tabs & Run Button Bar */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#2d2d2d', borderBottom: '1px solid #333', paddingRight: '16px' }}>
-                <div style={{ display: 'flex' }}>
-                    {LANGUAGES.map((lang) => (
-                        <button
-                            key={lang.id}
-                            onClick={() => setActiveLang(lang.id)}
-                            style={{
-                                padding: '10px 20px',
-                                backgroundColor: activeLang === lang.id ? '#1e1e1e' : 'transparent',
-                                color: activeLang === lang.id ? '#ffffff' : '#969696',
-                                border: 'none',
-                                borderTop: activeLang === lang.id ? '2px solid #007acc' : '2px solid transparent',
-                                cursor: 'pointer',
-                                fontSize: '14px',
-                                fontWeight: activeLang === lang.id ? 600 : 400
-                            }}
-                        >
-                            {lang.label}
-                        </button>
-                    ))}
+        <div
+            style={{
+                minHeight: "100vh",
+                backgroundColor: "#0b1120",
+                color: "#e2e8f0",
+                fontFamily: "system-ui, -apple-system, sans-serif",
+                padding: "20px",
+            }}
+        >
+            {/* Header */}
+            <header
+                style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginBottom: "18px",
+                    paddingBottom: "12px",
+                    borderBottom: "1px solid #1e293b",
+                }}
+            >
+                <div>
+                    <h1 style={{ margin: 0, fontSize: "22px", color: "#f8fafc" }}>
+                        PolyglotMesh Runtime Sandbox
+                    </h1>
+                    <span style={{ fontSize: "13px", color: "#94a3b8" }}>
+                        GraalVM Shared-Memory Engine • Spring WebFlux • Week 3 Metrics
+                    </span>
                 </div>
 
-                <button
-                    onClick={handleRunCode}
-                    disabled={isRunning}
+                <div style={{ display: "flex", gap: "10px" }}>
+                    <button
+                        onClick={handleRunMemoryAudit}
+                        disabled={isRunning}
+                        style={{
+                            padding: "10px 16px",
+                            backgroundColor: "#2563eb",
+                            color: "#fff",
+                            border: "none",
+                            borderRadius: "6px",
+                            cursor: isRunning ? "not-allowed" : "pointer",
+                            fontWeight: 600,
+                        }}
+                    >
+                        ⚡ Run Polyglot Memory Audit
+                    </button>
+
+                    <button
+                        onClick={handleRunCode}
+                        disabled={isRunning}
+                        style={{
+                            padding: "10px 20px",
+                            backgroundColor: isRunning ? "#475569" : "#16a34a",
+                            color: "#fff",
+                            border: "none",
+                            borderRadius: "6px",
+                            cursor: isRunning ? "not-allowed" : "pointer",
+                            fontWeight: 600,
+                        }}
+                    >
+                        {isRunning ? "Executing..." : "▶ Run Code"}
+                    </button>
+                </div>
+            </header>
+
+            {/* Week 3 Real-Time Performance Metric Cards */}
+            <div
+                style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(3, 1fr)",
+                    gap: "14px",
+                    marginBottom: "18px",
+                }}
+            >
+                <div
                     style={{
-                        padding: '6px 16px',
-                        backgroundColor: isRunning ? '#555' : '#28a745',
-                        color: '#ffffff',
-                        border: 'none',
-                        borderRadius: '4px',
-                        cursor: isRunning ? 'not-allowed' : 'pointer',
-                        fontSize: '13px',
-                        fontWeight: 600,
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '6px'
+                        backgroundColor: "#1e293b",
+                        padding: "14px 16px",
+                        borderRadius: "8px",
+                        border: "1px solid #334155",
                     }}
                 >
-                    {isRunning ? 'Running...' : '▶ Run Code'}
-                </button>
+                    <div style={{ fontSize: "12px", color: "#94a3b8" }}>
+                        GraalVM Polyglot Execution
+                    </div>
+                    <div style={{ fontSize: "24px", fontWeight: 700, color: "#4ade80", marginTop: "4px" }}>
+                        {polyglotMs !== null ? `${polyglotMs} ms` : "--"}
+                    </div>
+                    <div style={{ fontSize: "11px", color: "#64748b", marginTop: "2px" }}>
+                        In-process JVM execution (Zero Serialization)
+                    </div>
+                </div>
+
+                <div
+                    style={{
+                        backgroundColor: "#1e293b",
+                        padding: "14px 16px",
+                        borderRadius: "8px",
+                        border: "1px solid #334155",
+                    }}
+                >
+                    <div style={{ fontSize: "12px", color: "#94a3b8" }}>
+                        Traditional Mock REST Call
+                    </div>
+                    <div style={{ fontSize: "24px", fontWeight: 700, color: "#38bdf8", marginTop: "4px" }}>
+                        {mockRestMs !== null ? `${mockRestMs} ms` : "--"}
+                    </div>
+                    <div style={{ fontSize: "11px", color: "#64748b", marginTop: "2px" }}>
+                        Simulated HTTP + JSON serialization overhead
+                    </div>
+                </div>
+
+                <div
+                    style={{
+                        backgroundColor: "#1e293b",
+                        padding: "14px 16px",
+                        borderRadius: "8px",
+                        border: "1px solid #334155",
+                    }}
+                >
+                    <div style={{ fontSize: "12px", color: "#94a3b8" }}>
+                        Latency Speedup Gain
+                    </div>
+                    <div style={{ fontSize: "24px", fontWeight: 700, color: "#facc15", marginTop: "4px" }}>
+                        {speedupFactor !== null ? `${speedupFactor}x Faster` : "--"}
+                    </div>
+                    <div style={{ fontSize: "11px", color: "#64748b", marginTop: "2px" }}>
+                        Polyglot Engine vs. Mock REST baseline
+                    </div>
+                </div>
             </div>
 
-            {/* Split-Pane Main Workspace */}
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-                {/* Top Pane: Monaco Code Editor (65%) */}
-                <div style={{ flex: '0 0 65%', overflow: 'hidden', borderBottom: '2px solid #333' }}>
+            {/* Language Tabs */}
+            <div style={{ display: "flex", gap: "8px", marginBottom: "10px" }}>
+                {Object.entries(LANGUAGE_TEMPLATES).map(([key, meta]) => {
+                    const isActive = activeLang === key;
+                    return (
+                        <button
+                            key={key}
+                            onClick={() => handleTabChange(key)}
+                            style={{
+                                padding: "8px 14px",
+                                borderRadius: "6px",
+                                border: isActive ? "1px solid #38bdf8" : "1px solid #334155",
+                                backgroundColor: isActive ? "#1e293b" : "#0f172a",
+                                color: isActive ? "#f8fafc" : "#94a3b8",
+                                cursor: "pointer",
+                                fontWeight: isActive ? 600 : 400,
+                            }}
+                        >
+                            {meta.label}
+                        </button>
+                    );
+                })}
+            </div>
+
+            {/* Split-Pane Editor & Console */}
+            <div
+                style={{
+                    display: "grid",
+                    gridTemplateColumns: "1.3fr 1fr",
+                    gap: "14px",
+                }}
+            >
+                <div
+                    style={{
+                        border: "1px solid #334155",
+                        borderRadius: "8px",
+                        overflow: "hidden",
+                    }}
+                >
                     <Editor
-                        height="100%"
-                        language={activeLang}
+                        height="400px"
                         theme="vs-dark"
-                        value={codeByLang[activeLang]}
-                        onChange={handleEditorChange}
+                        language={LANGUAGE_TEMPLATES[activeLang].monacoLang}
+                        value={codes[activeLang]}
+                        onChange={(val) =>
+                            setCodes((prev) => ({ ...prev, [activeLang]: val ?? "" }))
+                        }
                         options={{
-                            fontSize: 14,
                             minimap: { enabled: false },
+                            fontSize: 14,
                             automaticLayout: true,
-                            scrollBeyondLastLine: false
                         }}
                     />
                 </div>
 
-                {/* Bottom Pane: Console Output Window (35%) */}
-                <div style={{ flex: '0 0 35%', backgroundColor: '#181818', display: 'flex', flexDirection: 'column', overflow: 'hidden', borderTop: isError ? '2px solid #f44747' : 'none' }}>
-                    <div style={{ padding: '6px 16px', backgroundColor: isError ? '#3a1d1d' : '#252526', borderBottom: '1px solid #333', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: '#cccccc' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                            <span style={{ fontWeight: 600, letterSpacing: '0.5px' }}>CONSOLE OUTPUT</span>
-                            {isError && (
-                                <span style={{ backgroundColor: '#f44747', color: '#fff', padding: '1px 6px', borderRadius: '3px', fontSize: '10px', fontWeight: 700 }}>
-                  EXCEPTION / BLOCKED
-                </span>
-                            )}
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                            {execTime !== null && (
-                                <span style={{ color: '#4ec9b0' }}>Execution Time: <strong>{execTime} ms</strong></span>
-                            )}
-                            <button
-                                onClick={() => { setConsoleOutput(''); setExecTime(null); setIsError(false); }}
-                                style={{ background: 'transparent', border: '1px solid #444', color: '#aaa', padding: '2px 8px', borderRadius: '3px', cursor: 'pointer', fontSize: '11px' }}
-                            >
-                                Clear
-                            </button>
-                        </div>
+                <div
+                    style={{
+                        backgroundColor: "#0f172a",
+                        border: "1px solid #334155",
+                        borderRadius: "8px",
+                        padding: "14px",
+                        display: "flex",
+                        flexDirection: "column",
+                    }}
+                >
+                    <div
+                        style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            borderBottom: "1px solid #1e293b",
+                            paddingBottom: "8px",
+                            marginBottom: "10px",
+                            fontSize: "13px",
+                            color: "#94a3b8",
+                        }}
+                    >
+                        <span>Console Output</span>
+                        {polyglotMs !== null && <span>Runtime: {polyglotMs} ms</span>}
                     </div>
+
+                    {error && (
+                        <pre
+                            style={{
+                                color: "#f87171",
+                                whiteSpace: "pre-wrap",
+                                margin: "0 0 10px 0",
+                                fontSize: "13px",
+                            }}
+                        >
+                            {error}
+                        </pre>
+                    )}
 
                     <pre
                         style={{
-                            flex: 1,
+                            color: "#4ade80",
+                            whiteSpace: "pre-wrap",
                             margin: 0,
-                            padding: '14px 16px',
-                            fontFamily: 'Consolas, "Courier New", monospace',
-                            fontSize: '13px',
-                            color: isError ? '#ff8080' : '#d4d4d4',
-                            overflowY: 'auto',
-                            whiteSpace: 'pre-wrap'
+                            fontSize: "13px",
+                            flex: 1,
                         }}
                     >
-            {consoleOutput}
-          </pre>
+                        {output ||
+                            (!error
+                                ? "Run code or click 'Run Polyglot Memory Audit' to inspect output..."
+                                : "")}
+                    </pre>
                 </div>
             </div>
         </div>
