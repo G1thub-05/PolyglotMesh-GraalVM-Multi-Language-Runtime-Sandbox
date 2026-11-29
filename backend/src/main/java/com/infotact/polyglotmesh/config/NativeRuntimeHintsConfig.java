@@ -27,6 +27,10 @@ public class NativeRuntimeHintsConfig {
                     MemberCategory.INVOKE_DECLARED_METHODS,
                     MemberCategory.DECLARED_FIELDS);
 
+            hints.reflection().registerType(com.infotact.polyglotmesh.dto.InteropRequest.class,
+                    MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
+                    MemberCategory.INVOKE_DECLARED_METHODS,
+                    MemberCategory.DECLARED_FIELDS);
             // Register GraalVM Polyglot language metadata resources
             hints.resources().registerPattern("META-INF/truffle/*");
             hints.resources().registerPattern("org/graalvm/polyglot/*");

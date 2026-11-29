@@ -2,6 +2,8 @@ package com.infotact.polyglotmesh.service;
 
 import com.infotact.polyglotmesh.dto.CodeRequest;
 import com.infotact.polyglotmesh.dto.CodeResponse;
+import com.infotact.polyglotmesh.dto.InteropRequest;
+import java.util.LinkedHashMap;
 import jakarta.annotation.PostConstruct;
 import org.graalvm.polyglot.Context;
 import org.graalvm.polyglot.Engine;
@@ -144,6 +146,45 @@ public class PolyglotExecutionService {
         } catch (Exception e) {
             long executionTime = System.currentTimeMillis() - startTime;
             return new CodeResponse("", "Polyglot Audit Failed: " + e.getMessage(), executionTime);
+        }
+    }
+    public CodeResponse executeCustomInterop(InteropRequest request) {
+        long startTime = System.nanoTime();
+
+        if (request == null || request.sharedState() == null || request.script() == null || request.script().isBlank()) {
+            return new CodeResponse("", "Validation Error: sharedState JSON and Python script are required.", 0);
+        }
+
+        // Mutable JVM HashMap shared directly by reference with GraalPy (Zero-Serialization)
+        Map<String, Object> liveJvmMap = new LinkedHashMap<>(request.sharedState());
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+
+        try (Context context = Context.newBuilder("python")
+                .engine(sharedEngine)
+                .allowHostAccess(HostAccess.ALL)
+                .out(outputStream)
+                .build()) {
+
+            context.getBindings("python").putMember("jvm_map", liveJvmMap);
+            context.eval("python", request.script());
+
+            long execMs = Math.max(1, (System.nanoTime() - startTime) / 1_000_000);
+            StringBuilder summary = new StringBuilder();
+            String prints = outputStream.toString().trim();
+            if (!prints.isEmpty()) {
+                summary.append(prints).append("\n\n");
+            }
+            summary.append("Mutated JVM HashMap (Zero-Serialization Reference):\n");
+            liveJvmMap.forEach((k, v) -> summary.append("  • ").append(k).append(": ").append(v).append("\n"));
+
+            return new CodeResponse(summary.toString().trim(), "", execMs);
+
+        } catch (PolyglotException e) {
+            long execMs = Math.max(1, (System.nanoTime() - startTime) / 1_000_000);
+            return new CodeResponse(outputStream.toString().trim(), formatPolyglotError(e), execMs);
+        } catch (Exception e) {
+            long execMs = Math.max(1, (System.nanoTime() - startTime) / 1_000_000);
+            return new CodeResponse("", "Custom Interop Error: " + e.getMessage(), execMs);
         }
     }
 }
