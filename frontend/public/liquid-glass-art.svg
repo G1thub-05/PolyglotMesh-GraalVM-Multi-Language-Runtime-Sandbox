@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1100" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset=".48" stop-color="#e4efff"/>
+      <stop offset="1" stop-color="#e5e9fb"/>
+    </linearGradient>
+    <linearGradient id="wave-a" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#b8ddfb"/>
+      <stop offset=".42" stop-color="#d8d7ff"/>
+      <stop offset=".76" stop-color="#f1dcfa"/>
+      <stop offset="1" stop-color="#c7e8f4"/>
+    </linearGradient>
+    <linearGradient id="wave-b" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#9cccf4"/>
+      <stop offset=".52" stop-color="#d3d1f7"/>
+      <stop offset="1" stop-color="#f6e8ff"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".94"/>
+      <stop offset=".48" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#6d9fcb" stop-opacity=".08"/>
+    </linearGradient>
+    <filter id="soft" x="-25%" y="-35%" width="150%" height="170%">
+      <feGaussianBlur stdDeviation="38"/>
+    </filter>
+  </defs>
+  <rect width="1800" height="1100" fill="url(#sky)"/>
+  <g filter="url(#soft)" opacity=".82">
+    <path fill="url(#wave-a)" d="M-120 215C100 82 250 142 426 180c181 39 202 126 373 96 182-32 212-219 401-204 188 15 197 137 381 54 119-53 200-81 348-15v414c-201-93-288-30-436 9-211 55-265-91-436-76-170 15-214 202-414 192-173-9-225-97-393-99-132-1-227 65-350 122z"/>
+    <path fill="url(#wave-b)" d="M-120 732c173-161 311-215 485-177 182 40 256 201 425 174 204-33 224-196 428-176 204 19 269 178 443 151 127-20 190-97 321-78v507H-120z"/>
+    <ellipse cx="1455" cy="175" rx="360" ry="240" fill="#b6d8ff" opacity=".7"/>
+    <ellipse cx="345" cy="880" rx="370" ry="280" fill="#b8f0e7" opacity=".45"/>
+  </g>
+  <path d="M-80 286C115 163 246 170 426 208c177 38 215 112 370 86 185-31 220-196 399-183 187 13 215 118 388 45 127-54 204-72 308-38" fill="none" stroke="url(#shine)" stroke-width="9" opacity=".8"/>
+  <path d="M-40 792c173-130 299-177 466-139 177 41 259 169 420 147 184-25 226-173 418-152 194 20 267 150 430 128 132-18 206-88 304-72" fill="none" stroke="#fff" stroke-width="5" opacity=".58"/>
+</svg>

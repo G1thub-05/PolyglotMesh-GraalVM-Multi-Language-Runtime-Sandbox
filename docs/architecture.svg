@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#080f20"/>
+            <stop offset="50%" stop-color="#101a30"/>
+            <stop offset="100%" stop-color="#080d19"/>
+        </linearGradient>
+
+        <radialGradient id="glowBlue">
+            <stop offset="0%" stop-color="#2563eb" stop-opacity=".20"/>
+            <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+        </radialGradient>
+
+        <radialGradient id="glowCyan">
+            <stop offset="0%" stop-color="#06b6d4" stop-opacity=".13"/>
+            <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+        </radialGradient>
+
+        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#64748b" opacity=".25"/>
+        </pattern>
+
+        <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M80 0 H0 V80" fill="none" stroke="#64748b" stroke-width=".5" opacity=".12"/>
+        </pattern>
+
+        <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="5"/>
+        </filter>
+
+        <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+            <path d="M0 0 L6 3 L0 6" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+        </marker>
+
+        <style>
+      text { font-family: Arial, sans-serif; fill: #e5e7eb; }
+      .title { font-size: 21px; font-weight: bold; }
+      .head { font-size: 15px; font-weight: bold; }
+      .sub { font-size: 11px; fill: #cbd5e1; }
+      .box { stroke-width: 1.5; rx: 10; }
+      .line { fill: none; stroke: #64748b; stroke-width: 1.5; }
+      .flow {
+        fill: none; stroke: #38bdf8; stroke-width: 1.8;
+        stroke-dasharray: 6 5;
+        marker-end: url(#arrow);
+        animation: dash 2s linear infinite;
+      }
+      @keyframes dash { to { stroke-dashoffset: -22; } }
+        </style>
+    </defs>
+
+    <!-- Textured background -->
+    <rect width="1000" height="490" fill="url(#bg)"/>
+    <rect width="1000" height="490" fill="url(#grid)"/>
+    <rect width="1000" height="490" fill="url(#dots)"/>
+
+    <ellipse cx="180" cy="110" rx="260" ry="190" fill="url(#glowBlue)"/>
+    <ellipse cx="830" cy="330" rx="300" ry="220" fill="url(#glowCyan)"/>
+
+    <!-- Decorative circuit lines -->
+    <g fill="none" stroke="#38bdf8" stroke-width="1" opacity=".17">
+        <path d="M0 90 H35 V65 H90"/>
+        <path d="M1000 100 H960 V75 H920"/>
+        <path d="M0 420 H35 V445 H100"/>
+        <path d="M1000 410 H965 V435 H900"/>
+        <path d="M70 250 H95 V235 H115"/>
+        <path d="M930 250 H905 V265 H885"/>
+    </g>
+    <g fill="#38bdf8" opacity=".3">
+        <circle cx="90" cy="65" r="2"/>
+        <circle cx="920" cy="75" r="2"/>
+        <circle cx="100" cy="445" r="2"/>
+        <circle cx="900" cy="435" r="2"/>
+    </g>
+
+    <!-- Heading -->
+    <text x="500" y="29" text-anchor="middle" class="title">PolyglotMesh Architecture</text>
+    <text x="500" y="48" text-anchor="middle" class="sub">GraalVM Multi-Language Runtime Sandbox</text>
+
+    <!-- Frontend -->
+    <rect x="300" y="65" width="400" height="65" fill="#172554" stroke="#60a5fa" class="box"/>
+    <text x="500" y="91" text-anchor="middle" class="head">React + Monaco Editor</text>
+    <text x="500" y="111" text-anchor="middle" class="sub">Code Editor · Multi-file Tabs · UI</text>
+
+    <!-- Workspace -->
+    <path d="M300 98 H230 V177 H215" class="flow"/>
+    <rect x="55" y="150" width="160" height="65" fill="#312e81" stroke="#818cf8" class="box"/>
+    <text x="135" y="177" text-anchor="middle" class="head">Workspace</text>
+    <text x="135" y="197" text-anchor="middle" class="sub">Projects · Saved Scripts</text>
+
+    <!-- Backend -->
+    <path d="M500 130 V165" class="flow"/>
+    <rect x="300" y="165" width="400" height="80" fill="#164e63" stroke="#22d3ee" class="box"/>
+    <text x="500" y="192" text-anchor="middle" class="head">Spring WebFlux Backend</text>
+    <text x="500" y="213" text-anchor="middle" class="sub">REST API · Execution Service</text>
+    <text x="500" y="230" text-anchor="middle" class="sub">GraalVM Polyglot Engine</text>
+
+    <!-- Docker -->
+    <rect x="785" y="150" width="160" height="65" fill="#172554" stroke="#3b82f6" class="box"/>
+    <text x="865" y="177" text-anchor="middle" class="head">Docker Compose</text>
+    <text x="865" y="197" text-anchor="middle" class="sub">Service Orchestration</text>
+    <path d="M700 200 H785" class="line" stroke-dasharray="4 4"/>
+
+    <!-- Runtime branches -->
+    <path d="M500 245 V275 H135 M500 275 H865" class="line"/>
+    <path d="M135 275 V295 M378 275 V295 M621 275 V295 M865 275 V295" class="line"/>
+
+    <!-- Python -->
+    <rect x="55" y="295" width="160" height="55" fill="#292524" stroke="#f59e0b" class="box"/>
+    <text x="135" y="318" text-anchor="middle" class="head">Python</text>
+    <text x="135" y="337" text-anchor="middle" class="sub">GraalPy</text>
+
+    <!-- JavaScript -->
+    <rect x="298" y="295" width="160" height="55" fill="#172554" stroke="#60a5fa" class="box"/>
+    <text x="378" y="318" text-anchor="middle" class="head">JavaScript</text>
+    <text x="378" y="337" text-anchor="middle" class="sub">GraalJS</text>
+
+    <!-- Ruby -->
+    <rect x="541" y="295" width="160" height="55" fill="#3f1d35" stroke="#f472b6" class="box"/>
+    <text x="621" y="318" text-anchor="middle" class="head">Ruby</text>
+    <text x="621" y="337" text-anchor="middle" class="sub">TruffleRuby</text>
+
+    <!-- Java -->
+    <rect x="785" y="295" width="160" height="55" fill="#422006" stroke="#fbbf24" class="box"/>
+    <text x="865" y="318" text-anchor="middle" class="head">Java</text>
+    <text x="865" y="337" text-anchor="middle" class="sub">Restricted Console</text>
+
+    <!-- MongoDB -->
+    <path d="M500 350 V385" class="flow"/>
+    <rect x="350" y="385" width="300" height="65" fill="#064e3b" stroke="#10b981" class="box"/>
+    <text x="500" y="412" text-anchor="middle" class="head">MongoDB</text>
+    <text x="500" y="433" text-anchor="middle" class="sub">Projects · Scripts · Execution History</text>
+</svg>

@@ -1,0 +1,253 @@
+@media (max-width: 1100px) {
+	.top-nav {
+		margin-left: auto;
+		gap: 6px;
+	}
+	.top-nav a {
+		gap: 5px;
+		padding: 0 7px;
+		font-size: 11px;
+	}
+	.sidebar {
+		width: 210px;
+		flex-basis: 210px;
+	}
+	.content-area {
+		width: calc(100% - 210px);
+		padding: 22px 18px;
+	}
+	.ide-grid {
+		grid-template-columns: minmax(0, 1fr) 245px;
+		gap: 12px;
+	}
+	.editor-window {
+		height: auto;
+		min-height: 0;
+	}
+	.toolbar-button {
+		display: none;
+	}
+}
+
+@media (min-width: 851px) and (max-height: 820px) {
+	.content-area {
+		padding-top: 16px;
+		padding-bottom: 16px;
+	}
+	.page-heading {
+		margin-bottom: 12px;
+	}
+	.ide-grid {
+		gap: 10px;
+	}
+	.editor-column {
+		gap: 9px;
+	}
+	.console-panel {
+		height: 170px;
+		min-height: 145px;
+		flex-basis: 170px;
+	}
+}
+
+@media (max-width: 850px) {
+	.topbar {
+		padding: 0 14px;
+	}
+	.brand {
+		min-width: auto;
+	}
+	.brand strong {
+		font-size: 14px;
+	}
+	.top-nav {
+		display: none;
+	}
+	.profile-copy,
+	.profile > svg {
+		display: none;
+	}
+	.profile {
+		padding-left: 10px;
+	}
+	.sidebar {
+		width: 58px;
+		flex-basis: 58px;
+		padding: 15px 7px;
+	}
+	.workspace-switch {
+		justify-content: center;
+		padding: 8px 0;
+	}
+	.project-switcher-menu {
+		left: 48px;
+		top: 0;
+	}
+	.workspace-switch > span:not(.workspace-icon),
+	.workspace-switch > svg,
+	.side-section .section-label,
+	.side-link:not(.active),
+	.side-link.active {
+		font-size: 0;
+	}
+	.workspace-switch > span:nth-child(2),
+	.workspace-switch > svg,
+	.side-section .section-label {
+		display: none;
+	}
+	.side-link {
+		display: flex;
+		width: 42px;
+		justify-content: center;
+		padding: 0;
+		margin: 3px auto;
+	}
+	.side-link svg {
+		flex: 0 0 auto;
+	}
+	.workspace-icon {
+		flex: 0 0 auto;
+	}
+	.side-section {
+		margin-top: 12px;
+	}
+	.sidebar-spacer,
+	.runtime-card,
+	.sidebar-footer {
+		display: none;
+	}
+	.content-area {
+		width: calc(100% - 58px);
+		padding: 20px 13px;
+	}
+	.workspace-content {
+		overflow-x: hidden;
+		overflow-y: auto;
+	}
+	.workspace-content .workspace-page {
+		height: auto;
+		min-height: 100%;
+	}
+	.workspace-content .ide-grid {
+		flex: none;
+	}
+	.ide-grid {
+		grid-template-columns: 1fr;
+	}
+	.metrics-panel {
+		min-height: unset;
+		overflow: visible;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+	.panel-title {
+		grid-column: 1/-1;
+	}
+	.metric-stack {
+		grid-row: span 2;
+	}
+	.runtime-info {
+		align-self: start;
+	}
+	.editor-window {
+		height: 58vh;
+		min-height: 380px;
+		flex: none;
+	}
+	.console-panel {
+		height: 185px;
+	}
+}
+@media (max-width: 560px) {
+	.top-actions {
+		gap: 5px;
+	}
+	.top-actions > .icon-button:first-child {
+		display: none;
+	}
+	.brand small {
+		font-size: 7px;
+	}
+	.page-heading {
+		align-items: flex-start;
+		gap: 10px;
+	}
+	.page-heading h1 {
+		font-size: 20px;
+	}
+	.page-heading p {
+		max-width: 290px;
+		line-height: 1.5;
+	}
+	.page-heading > .secondary-button {
+		font-size: 0;
+		padding: 8px;
+	}
+	.page-heading > .secondary-button svg {
+		font-size: initial;
+	}
+	.workspace-live {
+		font-size: 7px;
+	}
+	.editor-toolbar {
+		padding: 0 9px;
+	}
+	.project-file small {
+		font-size: 8px;
+	}
+	.editor-actions {
+		gap: 4px;
+	}
+	.save-button {
+		font-size: 0;
+		width: 33px;
+		padding: 0;
+	}
+	.save-button svg {
+		width: 15px;
+	}
+	.run-button {
+		padding: 0 8px;
+		font-size: 9px;
+	}
+	.run-button kbd {
+		display: none;
+	}
+	.editor-tab {
+		padding: 0 8px;
+		font-size: 9px;
+	}
+	.branch-label {
+		display: none;
+	}
+	.metrics-panel {
+		grid-template-columns: 1fr;
+	}
+	.panel-title {
+		grid-column: auto;
+	}
+	.metric-stack {
+		grid-row: auto;
+	}
+	.settings-grid,
+	.analytics-grid {
+		grid-template-columns: 1fr;
+	}
+	.settings-card.full-width {
+		grid-column: auto;
+	}
+	.search-field {
+		width: 210px;
+	}
+	.script-grid {
+		grid-template-columns: 1fr;
+	}
+	.console-tabs button {
+		padding: 0 8px;
+	}
+	.console-tabs button:nth-child(2) {
+		display: none;
+	}
+}
+
+/* Shared neon-glass surfaces for the dark dashboard. */
