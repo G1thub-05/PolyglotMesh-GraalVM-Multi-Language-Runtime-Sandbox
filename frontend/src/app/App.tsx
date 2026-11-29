@@ -1,16 +1,20 @@
-
 import { useState } from 'react'
 import Editor from '@monaco-editor/react'
 import {
   Code2, Folder, History, Settings, Play, Square, Save,
   Sun, Moon, Terminal, Activity, Clock, Cpu, HardDrive,
-  FileCode, ChevronDown, LayoutDashboard, Zap,
-  PanelLeftClose, Bell, CircleHelp, Sparkles,
+  FileCode, ChevronDown, LayoutDashboard,
   Download, Copy, RotateCcw, Check, Trash2
 } from 'lucide-react'
 import './App.css'
 
 type Language = 'python' | 'javascript' | 'java'
+
+const files: Record<Language, string> = {
+  python: 'main.py',
+  javascript: 'main.js',
+  java: 'Main.java',
+}
 
 type HistoryItem = {
   id: number
@@ -157,23 +161,46 @@ function App() {
 
   return (
     <div className={`studio ${darkMode ? 'dark' : 'light'}`}>
-      <aside className="sidebar">
+      <header className="topbar">
         <div className="brand">
           <div className="brand-icon"><Code2 size={24} /></div>
           <div className="brand-copy">
             <h2>Polyglot<span>Mesh</span></h2>
             <p>RUNTIME STUDIO</p>
           </div>
-          <button className="sidebar-collapse" title="Workspace menu">
-            <PanelLeftClose size={17} />
-          </button>
         </div>
-
+        <nav className="topbar-nav" aria-label="Main navigation">
+          {[
+            { name: 'Workspace', label: 'IDE', icon: Code2 },
+            { name: 'Explorer', label: 'Explorer', icon: Folder },
+            { name: 'History', label: 'Execution History', icon: History },
+            { name: 'Settings', label: 'Settings', icon: Settings },
+          ].map(({ name, label, icon: Icon }) => (
+            <button key={name} type="button" className={activeNav === name ? 'active' : ''}
+              aria-current={activeNav === name ? 'page' : undefined}
+              onClick={() => setActiveNav(name)}>
+              <Icon size={16} /> {label}
+            </button>
+          ))}
+        </nav>
+        <div className="topbar-actions">
+          <button className="theme-button" type="button" onClick={() => setDarkMode(!darkMode)}
+            aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}>
+            {darkMode ? <Moon size={16} /> : <Sun size={16} />}
+            {darkMode ? 'Dark' : 'Light'}
+          </button>
+          <div className="user-profile">
+            <span className="avatar">DS</span>
+            <div className="user-copy"><strong>Dev Studio</strong><span>Personal workspace</span></div>
+          </div>
+        </div>
+      </header>
+      <aside className="sidebar">
         <div className="workspace-switcher">
           <div className="workspace-avatar"><LayoutDashboard size={18} /></div>
           <div className="workspace-copy">
-            <strong>My Workspace</strong>
-            <span>Personal environment</span>
+            <span>Workspace</span>
+            <strong>V1</strong>
           </div>
           <ChevronDown size={16} />
         </div>
@@ -207,165 +234,129 @@ function App() {
           </button>
         </div>
 
-        <div className="sidebar-promo">
-          <div className="promo-icon"><Sparkles size={17} /></div>
-          <strong>Build without limits</strong>
-          <p>Your polyglot coding environment, all in one place.</p>
-          <span>POWERED BY GRAALVM</span>
-        </div>
-
         <div className="sidebar-bottom">
-          <div className="connection-status">
-            <span className="status-dot" />
-            <span>Frontend Online</span>
+          <div className="panel-heading">
+            <div className="panel-heading-icon"><Activity size={17} /></div>
+            <div><strong>GraalVM Runtime</strong><p>Workspace languages</p></div>
           </div>
-          <div className="sidebar-version">
-            <span>PolyglotMesh</span><span>v1.0.0</span>
-          </div>
+          <ul className="runtime-languages">
+            <li><span className="language-dot python" />Python</li>
+            <li><span className="language-dot javascript" />JavaScript</li>
+            <li><span className="language-dot java" />Java</li>
+          </ul>
         </div>
       </aside>
 
       <main className="main-area">
-        <header className="topbar">
-          <div className="breadcrumbs">
-            <span>Projects</span>
-            <span className="breadcrumb-slash">/</span>
-            <strong>{activeNav}</strong>
-          </div>
-          <div className="topbar-actions">
-            <span className="topbar-environment"><span className="status-dot" /> Development</span>
-            <button className="icon-button" title="Help"><CircleHelp size={18} /></button>
-            <button className="icon-button" title="Notifications"><Bell size={18} /></button>
-            <button className="icon-button theme-button" title="Change theme" onClick={() => setDarkMode(!darkMode)}>
-              {darkMode ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-            <div className="user-profile">
-              <div className="avatar">P</div>
-              <div className="user-copy"><strong>Developer</strong><span>Workspace Admin</span></div>
-              <ChevronDown size={15} />
-            </div>
-          </div>
-        </header>
-
         <div className="workspace-content">
           {activeNav === 'Workspace' ? (
             <>
               <div className="welcome-row">
                 <div>
-                  <div className="eyebrow"><span className="eyebrow-line" /> YOUR DEVELOPMENT SPACE</div>
-                  <h1>Runtime <span>Workspace</span></h1>
+                  <div className="workspace-path">Workspace <span>/</span> V1</div>
+                  <div className="workspace-heading">
+                    <h1>Runtime workspace</h1>
+                    <span className="status-pill"><span className="status-dot" /> {status}</span>
+                  </div>
                   <p>Write, execute and monitor your polyglot programs.</p>
                 </div>
-                <button className="save-button" onClick={handleSave}>
-                  {saved ? <Check size={16} /> : <Save size={16} />}
-                  {saved ? 'Saved' : 'Save Script'}
-                </button>
-              </div>
-
-              <div className="quick-stats">
-                <div className="quick-stat">
-                  <div className="quick-stat-icon purple"><Code2 size={18} /></div>
-                  <div><span>ACTIVE LANGUAGE</span><strong>{language === 'javascript' ? 'JavaScript' : language === 'python' ? 'Python' : 'Java'}</strong></div>
-                </div>
-                <div className="quick-stat">
-                  <div className="quick-stat-icon blue"><Zap size={18} /></div>
-                  <div><span>RUNTIME ENGINE</span><strong>GraalVM</strong></div>
-                </div>
-                <div className="quick-stat">
-                  <div className="quick-stat-icon green"><Activity size={18} /></div>
-                  <div><span>WORKSPACE STATUS</span><strong>Ready to code</strong></div>
-                </div>
-              </div>
-
-              <div className="editor-layout">
-                <section className="editor-section">
-                  <div className="editor-toolbar">
-                    <div className="editor-toolbar-left">
-                      <div className="window-dots"><i /><i /><i /></div>
-                      <div className="language-tabs">
-                        {(['python', 'javascript', 'java'] as Language[]).map((lang) => (
-                          <button
-                            key={lang}
-                            className={language === lang ? `selected ${lang}` : ''}
-                            onClick={() => changeLanguage(lang)}
-                          >
-                            <span className={`language-dot ${lang}`} />
-                            {lang === 'javascript' ? 'JavaScript' : lang === 'python' ? 'Python' : 'Java'}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="file-name"><FileCode size={15} /> main.{language === 'javascript' ? 'js' : language === 'python' ? 'py' : 'java'}</div>
-                  </div>
-
-                  <div className="editor-subtoolbar">
-                    <div className="file-breadcrumb"><Folder size={14} /> src <span>/</span> <FileCode size={14} /> main.{language === 'javascript' ? 'js' : language === 'python' ? 'py' : 'java'}</div>
-                    <div className="editor-tools"><span>UTF-8</span><span>Spaces: 4</span><span>Ln 1, Col 1</span></div>
-                  </div>
-
-                  <div className="editor-container">
-                    <Editor
-                      height="100%"
-                      language={language}
-                      value={code}
-                      onChange={(value) => {
-                        setCode(value ?? '')
-                        setSaved(false)
-                      }}
-                      theme={darkMode ? 'vs-dark' : 'light'}
-                      options={{
-                        fontSize: 14,
-                        minimap: { enabled: true },
-                        automaticLayout: true,
-                        scrollBeyondLastLine: false,
-                        padding: { top: 20, bottom: 16 },
-                        wordWrap: 'on',
-                        tabSize: 4,
-                        lineNumbers: 'on',
-                        roundedSelection: true,
-                        cursorBlinking: 'smooth',
-                        smoothScrolling: true,
-                        fontFamily: "'JetBrains Mono', Consolas, monospace",
-                      }}
-                    />
-                  </div>
-
-                  <div className="run-toolbar">
-                    <div className="run-actions">
-                      <button className="run-button" onClick={handleRun}><Play size={15} fill="currentColor" /> Run Code</button>
-                      <button className="stop-button" onClick={handleStop}><Square size={14} /> Stop</button>
-                    </div>
-                    <div className="editor-status"><span className="status-dot" /> {status}</div>
-                  </div>
-
+                <details className="file-options">
+                  <summary>File options</summary>
                   <div className="editor-extra-actions">
                     <button onClick={handleCopy}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? 'Copied' : 'Copy Code'}</button>
                     <button onClick={handleDownload}><Download size={15} /> Download</button>
                     <button onClick={handleReset}><RotateCcw size={15} /> Reset</button>
                     <button onClick={handleLoad}><Folder size={15} /> Load Saved</button>
                   </div>
+                </details>
+              </div>
 
-                  <div className="console-panel">
+              <div className="editor-layout">
+                <div className="editor-column">
+                  <section className="editor-section" aria-label="Code editor">
+                    <div className="editor-commandbar">
+                      <strong><span className="workspace-avatar"><Code2 size={17} /></span> V1</strong>
+                      <div className="run-actions">
+                        <button className="save-button" onClick={handleSave}>
+                          {saved ? <Check size={16} /> : <Save size={16} />}
+                          {saved ? 'Saved' : 'Save Script'}
+                        </button>
+                        <button className="run-button" onClick={handleRun}><Play size={15} fill="currentColor" /> Run Code</button>
+                        <button className="stop-button" onClick={handleStop}><Square size={14} /> Stop</button>
+                      </div>
+                    </div>
+                    <div className="editor-toolbar">
+                      <div className="editor-toolbar-left">
+                        <div className="language-tabs">
+                          {(['python', 'javascript', 'java'] as Language[]).map((lang) => (
+                            <button
+                              key={lang}
+                              className={language === lang ? `selected ${lang}` : ''}
+                              onClick={() => changeLanguage(lang)}
+                            >
+                              <span className={`language-dot ${lang}`} />
+                              {files[lang]}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="editor-container">
+                      <Editor
+                        height="100%"
+                        language={language}
+                        value={code}
+                        onChange={(value) => {
+                          setCode(value ?? '')
+                          setSaved(false)
+                        }}
+                        theme={darkMode ? 'vs-dark' : 'light'}
+                        options={{
+                          fontSize: 14,
+                          minimap: { enabled: false },
+                          automaticLayout: true,
+                          scrollBeyondLastLine: false,
+                          padding: { top: 20, bottom: 16 },
+                          wordWrap: 'on',
+                          tabSize: 4,
+                          lineNumbers: 'on',
+                          roundedSelection: true,
+                          cursorBlinking: 'smooth',
+                          smoothScrolling: true,
+                          fontFamily: "'JetBrains Mono', Consolas, monospace",
+                        }}
+                      />
+                    </div>
+
+                    <div className="run-toolbar">
+                      <div className="editor-status"><span className="status-dot" /> {status}</div>
+                      <div className="editor-tools"><span>{files[language]}</span><span>UTF-8</span><span>Spaces: 4</span></div>
+                    </div>
+
+                  </section>
+
+                  <section className="console-panel" aria-label="Terminal output">
                     <div className="console-heading">
-                      <div className="console-title"><Terminal size={17} /><strong>Terminal</strong><span className="console-tag">OUTPUT</span></div>
+                      <div className="console-title"><Terminal size={17} /><strong>Console</strong></div>
                       <button onClick={handleClear}>Clear console</button>
                     </div>
                     <div className="console-body">
                       <div className="console-prompt"><span>➜</span> polyglotmesh <span className="prompt-path">~</span></div>
                       <pre className="console-output">{output}</pre>
                     </div>
-                  </div>
-                </section>
+                  </section>
+                </div>
 
                 <aside className="runtime-panel">
                   <div className="panel-heading">
                     <div className="panel-heading-icon"><Activity size={17} /></div>
-                    <div><h3>Runtime Overview</h3><p>Live environment metrics</p></div>
+                    <div><h3>Execution Metrics</h3><p>GraalVM runtime</p></div>
                   </div>
 
                   <div className="runtime-status-card">
-                    <div className="status-card-top"><span>RUNTIME STATUS</span><span className="live-label">● LIVE</span></div>
-                    <div className="runtime-status-value"><span className="status-dot" /> Ready</div>
+                    <div className="status-card-top"><span>RUNTIME STATUS</span></div>
+                    <div className="runtime-status-value"><span className="status-dot" /> {status}</div>
                     <p>Waiting for program execution</p>
                   </div>
 
@@ -386,12 +377,11 @@ function App() {
                   </div>
 
                   <div className="environment-card">
-                    <div className="environment-title"><h4>Environment</h4><span className="env-badge">SECURE</span></div>
+                    <div className="environment-title"><h4>Runtime information</h4></div>
                     <div><span>Language</span><strong>{language}</strong></div>
                     <div><span>Engine</span><strong>GraalVM</strong></div>
-                    <div><span>Host Access</span><strong className="disabled-label">Disabled</strong></div>
                   </div>
-                  <div className="runtime-note"><Zap size={15} /><span>Sandbox isolation is enabled for secure execution.</span></div>
+
                 </aside>
               </div>
             </>
@@ -446,10 +436,6 @@ function App() {
             </section>
           )}
 
-          <footer className="workspace-footer">
-            <span>PolyglotMesh Runtime Studio</span>
-            <span><span className="status-dot" /> All changes are local</span>
-          </footer>
         </div>
       </main>
     </div>
