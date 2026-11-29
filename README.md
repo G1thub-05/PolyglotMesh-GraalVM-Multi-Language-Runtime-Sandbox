@@ -1,14 +1,6 @@
 <div align="center">
 
-<!-- Light Mode Header -->
-<a href="https://github.com/G1thub-05#gh-light-mode-only">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:00c6ff,50:0072ff,100:8e2de2&height=260&section=header&text=PolyglotMesh&fontSize=35&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Write%20%7C%20Format%20%7C%20Run%20%7C%20Measure&descAlignY=58&descSize=18" alt="PolyglotMesh banner for light mode"/>
-</a>
-
-<!-- Dark Mode Header -->
-<a href="https://github.com/G1thub-05#gh-dark-mode-only">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:ff512f,50:dd2476,100:ff0000&height=260&section=header&text=PolyglotMesh&fontSize=35&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Write%20%7C%20Format%20%7C%20Run%20%7C%20Measure&descAlignY=58&descSize=18" alt="PolyglotMesh banner for light mode"/>
-</a>
+![polyglotmesh-github-header](docs/polyglotmesh-github-header.svg)
 
 [![Java 21](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/projects/jdk/21/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
@@ -47,7 +39,9 @@ UI data            - TanStack Query, Axios, React Router      - API state, reque
 Local services     - Docker Compose                           - MongoDB, backend services, and frontend
 ```
 
-## **🏛️ Architecture**
+## **🏛️ System Architecture**
+
+![PolyglotMesh Architecture](docs/architecture.svg)
 
 ```mermaid
 flowchart LR
