@@ -8,6 +8,21 @@ public class ExecutionResponse {
     private long executionTime;
     private boolean success;
 
+    public ExecutionResponse() {
+    }
+
+    public ExecutionResponse(
+            String output,
+            String error,
+            long executionTime,
+            boolean success) {
+
+        this.output = output;
+        this.error = error;
+        this.executionTime = executionTime;
+        this.success = success;
+    }
+
     public String getOutput() {
         return output;
     }
