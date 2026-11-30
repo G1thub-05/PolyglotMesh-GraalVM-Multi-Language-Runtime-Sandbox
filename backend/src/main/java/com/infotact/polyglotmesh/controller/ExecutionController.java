@@ -29,6 +29,16 @@ public class ExecutionController {
     public Mono<CodeResponse> runPolyglotAudit() {
         return Mono.just(executionService.runPolyglotMemoryAudit());
     }
+    @GetMapping("/health")
+    public Mono<java.util.Map<String, Object>> checkRuntimeHealth() {
+        return Mono.just(java.util.Map.of(
+                "status", "UP",
+                "service", "PolyglotMesh Runtime Sandbox",
+                "javaVersion", System.getProperty("java.version"),
+                "osArch", System.getProperty("os.arch"),
+                "supportedGuests", java.util.List.of("python", "js")
+        ));
+    }
 
     @PostMapping("/interop")
     public Mono<CodeResponse> runCustomInterop(@RequestBody InteropRequest request) {
