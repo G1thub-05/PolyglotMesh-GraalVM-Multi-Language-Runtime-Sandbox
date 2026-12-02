@@ -63,6 +63,7 @@ public class ExecutionService {
         ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor();
 
         try (Context context = Context.newBuilder(runtime)
+                .option("engine.WarnInterpreterOnly", "false")
                 .allowAllAccess(false)
                 .allowHostAccess(HostAccess.NONE)
                 .allowHostClassLookup(name -> false)
