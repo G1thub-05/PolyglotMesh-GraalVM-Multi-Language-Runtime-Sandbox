@@ -22,8 +22,36 @@ const LANGUAGE_TEMPLATES = {
     },
 };
 
+const DEMO_SCENARIOS = [
+    {
+        id: "py_metrics",
+        label: "1. Python: Data Aggregation (Normal)",
+        lang: "python",
+        code: `def calculate_metrics(items):\n    total = sum(items)\n    return f"Processed {len(items)} items | Total: {total}"\n\nprint(calculate_metrics([120, 250, 380, 450]))`,
+    },
+    {
+        id: "js_validator",
+        label: "2. JavaScript: Order Validation (GraalJS)",
+        lang: "javascript",
+        code: `const orders = [150, 420, 890];\nconst validOrders = orders.filter(amt => amt > 200);\nconsole.log("High-Value Orders:", validOrders.join(", "));`,
+    },
+    {
+        id: "sec_file_block",
+        label: "3. Security Test: Unauthorized File Read",
+        lang: "python",
+        code: `# Attempting to read restricted Windows OS file inside Sandbox\ncontent = open("C:/Windows/win.ini", "r").read()\nprint(content)`,
+    },
+    {
+        id: "sec_infinite_loop",
+        label: "4. Watchdog Test: Infinite Loop Protection",
+        lang: "python",
+        code: `# Watchdog scheduler will terminate this after 10 seconds\nwhile True:\n    pass`,
+    },
+];
+
 function App() {
     const [activeLang, setActiveLang] = useState("python");
+    const [selectedScenario, setSelectedScenario] = useState("py_metrics");
     const [codes, setCodes] = useState({
         python: LANGUAGE_TEMPLATES.python.defaultCode,
         javascript: LANGUAGE_TEMPLATES.javascript.defaultCode,
@@ -40,6 +68,18 @@ function App() {
         setActiveLang(langKey);
         setOutput("");
         setError("");
+    };
+
+    const handleScenarioChange = (e) => {
+        const scenarioId = e.target.value;
+        setSelectedScenario(scenarioId);
+        const found = DEMO_SCENARIOS.find((s) => s.id === scenarioId);
+        if (found) {
+            setActiveLang(found.lang);
+            setCodes((prev) => ({ ...prev, [found.lang]: found.code }));
+            setOutput("");
+            setError("");
+        }
     };
 
     const simulateMockRestLatency = (actualExecMs) => {
@@ -129,6 +169,8 @@ function App() {
                     marginBottom: "18px",
                     paddingBottom: "12px",
                     borderBottom: "1px solid #1e293b",
+                    flexWrap: "wrap",
+                    gap: "12px",
                 }}
             >
                 <div>
@@ -136,11 +178,32 @@ function App() {
                         PolyglotMesh Runtime Sandbox
                     </h1>
                     <span style={{ fontSize: "13px", color: "#94a3b8" }}>
-                        GraalVM Shared-Memory Engine • Spring WebFlux • Week 3 Metrics
+                        GraalVM Shared-Memory Engine • Spring WebFlux • Week 4 Release
                     </span>
                 </div>
 
-                <div style={{ display: "flex", gap: "10px" }}>
+                <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
+                    <select
+                        value={selectedScenario}
+                        onChange={handleScenarioChange}
+                        disabled={isRunning}
+                        style={{
+                            padding: "9px 12px",
+                            backgroundColor: "#1e293b",
+                            color: "#f8fafc",
+                            border: "1px solid #334155",
+                            borderRadius: "6px",
+                            fontSize: "13px",
+                            cursor: "pointer",
+                        }}
+                    >
+                        {DEMO_SCENARIOS.map((sc) => (
+                            <option key={sc.id} value={sc.id}>
+                                {sc.label}
+                            </option>
+                        ))}
+                    </select>
+
                     <button
                         onClick={handleRunMemoryAudit}
                         disabled={isRunning}
@@ -175,7 +238,7 @@ function App() {
                 </div>
             </header>
 
-            {/* Week 3 Real-Time Performance Metric Cards */}
+            {/* Real-Time Performance Metric Cards */}
             <div
                 style={{
                     display: "grid",
@@ -346,7 +409,7 @@ function App() {
                     >
                         {output ||
                             (!error
-                                ? "Run code or click 'Run Polyglot Memory Audit' to inspect output..."
+                                ? "Select a demo scenario or click 'Run Code' to inspect output..."
                                 : "")}
                     </pre>
                 </div>
