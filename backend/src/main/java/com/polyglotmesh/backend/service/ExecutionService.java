@@ -18,6 +18,12 @@ import java.util.concurrent.*;
 @Service
 public class ExecutionService {
 
+    private final JavaExecutionService javaExecutionService;
+
+    public ExecutionService(JavaExecutionService javaExecutionService) {
+        this.javaExecutionService = javaExecutionService;
+    }
+
     public ExecutionResponse execute(ExecutionRequest request) {
 
         if (request == null ||
@@ -40,6 +46,9 @@ public class ExecutionService {
                     "", "Source code is too large.", 0, false);
         }
 
+        if ("java".equals(language)) {
+            return javaExecutionService.execute(code);
+        }
         String runtime = switch (language) {
             case "python" -> "python";
             case "javascript", "js" -> "js";
