@@ -52,6 +52,8 @@ function App() {
   const [activeNav, setActiveNav] = useState('Workspace')
   const [darkMode, setDarkMode] = useState(true)
   const [status, setStatus] = useState('Ready')
+  const [executionTime, setExecutionTime] = useState<number | null>(null)
+const [isRunning, setIsRunning] = useState(false)
   const [saved, setSaved] = useState(false)
   const [copied, setCopied] = useState(false)
   const [history, setHistory] = useState<HistoryItem[]>(() => {
@@ -70,24 +72,86 @@ function App() {
     setSaved(false)
   }
 
-  const handleRun = () => {
+  const handleRun = async () => {
+  if (isRunning) return
+
+  if (!code.trim()) {
+    setOutput('Please write some code before running.')
+    return
+  }
+
+  setIsRunning(true)
+  setStatus('Running')
+  setExecutionTime(null)
+  setOutput('Executing your program...')
+
+  let finalStatus = 'Failed'
+
+  try {
+    const response = await fetch(
+      'http://localhost:8082/api/execution/run',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          language,
+          code,
+        }),
+      }
+    )
+
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`)
+    }
+
+    const result = await response.json()
+
+    setExecutionTime(result.executionTime)
+
+    finalStatus = result.success ? 'Success' : 'Failed'
+    setStatus(finalStatus)
+
+    const messages = []
+
+    if (result.output) {
+      messages.push(result.output)
+    }
+
+    if (result.error) {
+      messages.push(`Error:\n${result.error}`)
+    }
+
+    if (messages.length === 0) {
+      messages.push('Program finished with no output.')
+    }
+
+    setOutput(messages.join('\n\n'))
+
+  } catch (error) {
+    finalStatus = 'Connection Error'
+    setStatus(finalStatus)
+
+    setOutput(
+      error instanceof Error
+        ? `Execution request failed: ${error.message}`
+        : 'Unable to connect to the backend.'
+    )
+
+  } finally {
+    setIsRunning(false)
+
     const item: HistoryItem = {
       id: Date.now(),
       language,
       date: new Date().toLocaleString(),
-      status: 'Backend not connected',
+      status: finalStatus,
     }
 
-    const updatedHistory = [item, ...history].slice(0, 20)
-    setHistory(updatedHistory)
-    localStorage.setItem('polyglot-history', JSON.stringify(updatedHistory))
-
-    setStatus('Backend not connected')
-    setOutput(
-      'The editor is ready, but code execution is not connected yet.\n\nNext: Connect this Run button to the Spring Boot + GraalVM API.'
-    )
+    setHistory(previous => [item, ...previous].slice(0, 20))
   }
-
+}
   const handleStop = () => {
     setOutput('There is no active execution to stop. Backend integration is pending.')
     setStatus('Ready')
