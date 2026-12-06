@@ -88,3 +88,10 @@ mvn clean compile spring-boot:process-aot package -DskipTests
 
 ## Author
 **Gulab Parmar** (`Member-B/Gulab`) — Associate L1 Java Development Intern, Infotact Solutions
+
+---
+
+## PowerShell Automation Scripts
+
+* **One-Click Local Launcher (`.\run-demo.ps1`):** Starts both the Spring Boot WebFlux backend (port `8080`) and the React Vite frontend (port `5173`) in dedicated terminal windows.
+* **End-to-End API Smoke Test (`.\smoke-test.ps1`):** Validates `/api/health`, `/api/execute` (Python), and `/api/audit` against a running backend instance.
