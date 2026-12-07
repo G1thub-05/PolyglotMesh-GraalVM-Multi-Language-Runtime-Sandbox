@@ -345,7 +345,14 @@ const [isRunning, setIsRunning] = useState(false)
                           {saved ? <Check size={16} /> : <Save size={16} />}
                           {saved ? 'Saved' : 'Save Script'}
                         </button>
-                        <button className="run-button" onClick={handleRun}><Play size={15} fill="currentColor" /> Run Code</button>
+                        <button
+  className="run-button"
+  onClick={handleRun}
+  disabled={isRunning}
+>
+  <Play size={15} fill="currentColor" />
+  {isRunning ? 'Running...' : 'Run Code'}
+</button>
                         <button className="stop-button" onClick={handleStop}><Square size={14} /> Stop</button>
                       </div>
                     </div>
