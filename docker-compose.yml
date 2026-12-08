@@ -1,0 +1,82 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME:-polyglot}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-change-me}
+      MONGO_INITDB_DATABASE: ${MONGO_DB_NAME:-polyglotmesh}
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "127.0.0.1:${MONGODB_PORT:-27017}:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      MONGODB_URI: mongodb://${MONGO_USERNAME:-polyglot}:${MONGO_PASSWORD:-change-me}@mongodb:27017/${MONGO_DB_NAME:-polyglotmesh}?authSource=admin
+      SERVER_PORT: 8080
+      BASELINE_SERVICE_URL: http://benchmark:8080/api/v1/executions/benchmark
+      EXECUTION_TIMEOUT_MS: ${EXECUTION_TIMEOUT_MS:-15000}
+      MAX_CODE_SIZE: ${MAX_CODE_SIZE:-50000}
+      MAX_OUTPUT_SIZE: ${MAX_OUTPUT_SIZE:-65536}
+      MAX_CONCURRENT_EXECUTIONS: ${MAX_CONCURRENT_EXECUTIONS:-4}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    cpus: ${BACKEND_CPUS:-2.0}
+    mem_limit: ${BACKEND_MEMORY_LIMIT:-2g}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      benchmark:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+  benchmark:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      MONGODB_URI: mongodb://${MONGO_USERNAME:-polyglot}:${MONGO_PASSWORD:-change-me}@mongodb:27017/${MONGO_DB_NAME:-polyglotmesh}?authSource=admin
+      SERVER_PORT: 8080
+      EXECUTION_TIMEOUT_MS: ${EXECUTION_TIMEOUT_MS:-15000}
+      MAX_CODE_SIZE: ${MAX_CODE_SIZE:-50000}
+      MAX_OUTPUT_SIZE: ${MAX_OUTPUT_SIZE:-65536}
+      MAX_CONCURRENT_EXECUTIONS: ${MAX_CONCURRENT_EXECUTIONS:-4}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    cpus: ${BACKEND_CPUS:-2.0}
+    mem_limit: ${BACKEND_MEMORY_LIMIT:-2g}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8080/api/v1}
+    restart: unless-stopped
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8080/api/v1}
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  mongo-data:
+networks:
+  default:
+    name: polyglotmesh-network

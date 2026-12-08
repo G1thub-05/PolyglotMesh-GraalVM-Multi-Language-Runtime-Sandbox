@@ -1,0 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+/* Global styles are grouped by responsibility; keep imports in cascade order. */
+@import "./design-tokens-and-base.css";
+@import "./layout.css";
+@import "./code-editor-workspace.css";
+@import "./scripts-history-analytics-settings.css";
+@import "./responsive.css";
+@import "./dark-theme-glass-effects.css";
+@import "./light-theme-colors-and-components.css";
+@import "./toast-notifications.css";
+@import "./depth-and-3d-surfaces.css";
+@import "./dashboard-art-and-glass.css";
+@import "./analytics-card-effects.css";
+@import "./liquid-glass-system.css";
+@import "./liquid-glass-reference.css";
+@import "./dark-charcoal-blue-palette.css";
+@import "./delete-confirmation.css";

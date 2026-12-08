@@ -1,0 +1,466 @@
+/* Reference-inspired acrylic treatment is intentionally limited to light mode. */
+:root[data-theme="light"] .body-shell {
+	position: relative;
+	isolation: isolate;
+	background: #e8f0fb;
+}
+:root[data-theme="light"] .body-shell::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background: url("/liquid-glass-art.svg") center / cover no-repeat;
+}
+:root[data-theme="light"] .body-shell > .sidebar,
+:root[data-theme="light"] .body-shell > .content-area {
+	position: relative;
+	z-index: 1;
+}
+
+:root[data-theme="light"] .topbar,
+:root[data-theme="light"] .sidebar,
+:root[data-theme="light"] .workspace-switch,
+:root[data-theme="light"] .runtime-card,
+:root[data-theme="light"] .editor-window,
+:root[data-theme="light"] .console-panel,
+:root[data-theme="light"] .metrics-panel,
+:root[data-theme="light"] .metric-card,
+:root[data-theme="light"] .performance-card,
+:root[data-theme="light"] .runtime-info,
+:root[data-theme="light"] .history-card,
+:root[data-theme="light"] .script-card,
+:root[data-theme="light"] .settings-card,
+:root[data-theme="light"] .analytics-stat,
+:root[data-theme="light"] .analytics-note,
+:root[data-theme="light"] .app-dialog,
+:root[data-theme="light"] .confirm-dialog,
+:root[data-theme="light"] .project-switcher-menu,
+:root[data-theme="light"] .project-options-menu,
+:root[data-theme="light"] .toast-viewport .app-toast {
+	backdrop-filter: blur(30px) saturate(185%);
+	-webkit-backdrop-filter: blur(30px) saturate(185%);
+}
+:root[data-theme="light"] .topbar {
+	background: linear-gradient(180deg, #ffffffc9, #ecf4ff9c);
+	border-bottom: 1px solid #ffffffbf;
+	box-shadow:
+		0 8px 30px #405f8330,
+		inset 0 1px #ffffffef,
+		inset 0 -1px #86b5df30;
+}
+:root[data-theme="light"] .top-nav {
+	padding: 4px;
+	border: 1px solid #ffffffaa;
+	border-radius: 999px;
+	background: #ffffff55;
+	box-shadow:
+		0 8px 22px #42678a20,
+		inset 0 1px #ffffffd9,
+		inset 0 -1px #7398b51c;
+	backdrop-filter: blur(24px) saturate(175%);
+}
+:root[data-theme="light"] .top-nav {
+	box-shadow: none;
+}
+:root[data-theme="light"] .top-nav a {
+	border-radius: 999px;
+}
+:root[data-theme="light"] .sidebar {
+	background: linear-gradient(155deg, #f9fcffb0, #e7f0ff82 72%, #f5efff76);
+	border-right-color: #ffffffa8;
+	box-shadow:
+		8px 0 30px #486b8a14,
+		inset -1px 0 #ffffff82;
+}
+
+:root[data-theme="light"] .workspace-switch,
+:root[data-theme="light"] .runtime-card,
+:root[data-theme="light"] .editor-window,
+:root[data-theme="light"] .console-panel,
+:root[data-theme="light"] .metrics-panel,
+:root[data-theme="light"] .metric-card,
+:root[data-theme="light"] .performance-card,
+:root[data-theme="light"] .runtime-info,
+:root[data-theme="light"] .history-card,
+:root[data-theme="light"] .script-card,
+:root[data-theme="light"] .settings-card,
+:root[data-theme="light"] .analytics-stat,
+:root[data-theme="light"] .analytics-note,
+:root[data-theme="light"] .app-dialog,
+:root[data-theme="light"] .confirm-dialog {
+	background-color: #f8fcff82;
+	background-image: linear-gradient(
+		145deg,
+		#ffffffb5 0%,
+		#eef7ff70 34%,
+		#dceafa48 72%,
+		#ffffff70 100%
+	);
+	border-color: #ffffffed;
+	box-shadow:
+		0 16px 38px #41628527,
+		0 2px 9px #5b8bb51c,
+		inset 0 1px 0 #ffffff,
+		inset 0 -1px 0 #6b91ad30;
+}
+:root[data-theme="light"] .metric-card {
+	background-color: #ffffff73;
+}
+:root[data-theme="light"] .project-switcher-menu,
+:root[data-theme="light"] .project-options-menu {
+	background: linear-gradient(145deg, #ffffffed, #e9f3fbe8 56%, #f8faffed);
+	border-color: #ffffffed;
+	box-shadow:
+		0 20px 45px #35557333,
+		inset 0 1px #ffffff;
+}
+:root[data-theme="light"] .project-switcher-menu button:hover,
+:root[data-theme="light"] .project-switcher-menu button[aria-checked="true"],
+:root[data-theme="light"] .project-options-menu button:hover {
+	background: #ffffffa6;
+}
+
+:root[data-theme="light"] .editor-toolbar,
+:root[data-theme="light"] .editor-tabs,
+:root[data-theme="light"] .editor-status,
+:root[data-theme="light"] .console-header,
+:root[data-theme="light"] .console-status,
+:root[data-theme="light"] .history-toolbar,
+:root[data-theme="light"] .history-card thead {
+	background: linear-gradient(180deg, #ffffffc9, #eaf3fda8);
+	border-color: #ffffffa8;
+}
+:root[data-theme="light"] .editor-tab {
+	background: linear-gradient(180deg, #ffffffb8, #e7f1fdb0);
+}
+:root[data-theme="light"] .editor-tab.selected {
+	background: linear-gradient(180deg, #ffffffec, #f5faffd9);
+	border-color: transparent;
+	border-right-color: #dce8f1;
+	border-bottom-color: transparent;
+	box-shadow: inset 0 -2px #168de2;
+}
+:root[data-theme="light"] .editor-tab:hover:not(.selected) {
+	background: #ffffffc9;
+}
+:root[data-theme="light"] .editor-tabs {
+	background: linear-gradient(180deg, #edf5fb, #e7f0f7);
+	background-image: none;
+	border-bottom-color: #d8e5ee;
+}
+:root[data-theme="light"] .editor-tab {
+	border-color: transparent;
+	border-right-color: #dce8f1;
+	border-radius: 9px 9px 0 0;
+	box-shadow: none;
+}
+:root[data-theme="light"] .editor-tab:hover:not(.selected) {
+	background: #f8fbfe;
+	box-shadow: none;
+}
+:root[data-theme="light"] .editor-tab.selected {
+	background: #f8fbfe;
+	box-shadow: inset 0 -2px #168de2;
+}
+:root[data-theme="light"] .tab-close:hover {
+	background: #e8f1f7;
+	color: #46647a;
+}
+
+:root[data-theme="light"] .top-nav a.active,
+:root[data-theme="light"] .side-link.active,
+:root[data-theme="light"] .theme-toggle,
+:root[data-theme="light"] .secondary-button,
+:root[data-theme="light"] .toolbar-button,
+:root[data-theme="light"] .save-button,
+:root[data-theme="light"] .run-button,
+:root[data-theme="light"] .card-open,
+:root[data-theme="light"] .add-tab,
+:root[data-theme="light"] .project-file-icon,
+:root[data-theme="light"] .metric-icon,
+:root[data-theme="light"] .perf-icon,
+:root[data-theme="light"] .runtime-orb,
+:root[data-theme="light"] .console-empty-icon {
+	box-shadow:
+		0 6px 15px #3378ab27,
+		inset 0 1px 0 #ffffffba,
+		inset 0 -1px 0 #40688620;
+}
+:root[data-theme="light"] .top-nav a.active,
+:root[data-theme="light"] .side-link.active {
+	background: linear-gradient(145deg, #ffffffc9, #d7eaffc7);
+	border-color: #ffffffed;
+	color: #075f9c;
+}
+:root[data-theme="light"] .toolbar-button,
+:root[data-theme="light"] .save-button,
+:root[data-theme="light"] .run-button {
+	background: linear-gradient(135deg, #075da8, #0879c8 58%, #2b9ad8);
+	border-color: #8fd3ff;
+	box-shadow:
+		0 7px 16px #075f9c38,
+		0 0 19px #54baff35,
+		inset 0 1px #ffffff9c,
+		inset 0 -2px #06487955;
+}
+:root[data-theme="light"] .toolbar-button:hover,
+:root[data-theme="light"] .save-button:hover,
+:root[data-theme="light"] .run-button:hover {
+	filter: brightness(1.08);
+	box-shadow:
+		0 9px 19px #075f9c46,
+		inset 0 1px #ffffffbd;
+}
+:root[data-theme="light"] .search-field,
+:root[data-theme="light"] .app-dialog-input input,
+:root[data-theme="light"] .app-dialog-input select,
+:root[data-theme="light"] .history-filter input {
+	background: #ffffff94;
+	border-color: #ffffffdd;
+	box-shadow:
+		inset 0 1px 3px #44668112,
+		0 3px 10px #476d8b12;
+}
+
+/* Monaco's canvas is transparent only in light mode so the acrylic editor shows through. */
+:root[data-theme="light"] .code-editor,
+:root[data-theme="light"] .code-editor .monaco-editor,
+:root[data-theme="light"] .code-editor .monaco-editor .overflow-guard,
+:root[data-theme="light"] .code-editor .monaco-editor-background,
+:root[data-theme="light"] .code-editor .monaco-editor .margin {
+	background-color: transparent !important;
+}
+:root[data-theme="light"] .code-editor .monaco-editor .current-line,
+:root[data-theme="light"]
+	.code-editor
+	.monaco-editor
+	.view-overlays
+	.current-line {
+	background: #5ba9e510 !important;
+}
+
+/* Match Monaco's dark canvas to the surrounding dark IDE panels. */
+:root:not([data-theme="light"]) .code-editor .monaco-editor,
+:root:not([data-theme="light"]) .code-editor .monaco-editor .overflow-guard,
+:root:not([data-theme="light"]) .code-editor .monaco-editor-background,
+:root:not([data-theme="light"]) .code-editor .monaco-editor .margin {
+	background-color: #111b23 !important;
+}
+
+:root[data-theme="light"] body {
+	background: #e8f0fb;
+}
+:root[data-theme="light"] .content-area {
+	background: transparent;
+}
+
+/* Settings values should read as one continuous surface, without row dividers. */
+.setting-row {
+	border-top: 0;
+	background-image: none;
+}
+
+/* Keep settings rows separated in the light palette only. */
+:root[data-theme="light"] .setting-row {
+	border-top: 1px solid #dce6ef;
+}
+
+/* Dark mode: remove the unwanted hairlines from the sidebar and profile split. */
+:root:not([data-theme="light"]) .side-link {
+	box-shadow: none;
+}
+:root:not([data-theme="light"]) .side-link.active {
+	box-shadow:
+		inset 2px 0 #35b8ff,
+		0 0 20px #007acc32;
+}
+:root:not([data-theme="light"]) .profile {
+	border-left: 0;
+	border-top: 0;
+	box-shadow: none;
+}
+
+/* Keep subtle row dividers, but remove glossy color bands in dark mode. */
+:root:not([data-theme="light"]) .setting-row,
+:root:not([data-theme="light"]) .comparison-row,
+:root:not([data-theme="light"]) .info-row {
+	border-top: 1px solid #263640;
+	background-image: none;
+}
+
+/* Simplify dark IDE tabs: a calm slate strip with a restrained active marker. */
+:root:not([data-theme="light"]) .editor-tabs {
+	background: #111b23;
+	background-image: none;
+	border-bottom-color: #263640;
+}
+:root:not([data-theme="light"]) .editor-tab-strip {
+	background: transparent;
+}
+:root:not([data-theme="light"]) .editor-tab {
+	transform: none;
+	border-color: transparent;
+	border-right-color: #263640;
+	border-radius: 0;
+	background: transparent;
+	background-image: none;
+	box-shadow: none;
+}
+:root:not([data-theme="light"]) .editor-tab:hover:not(.selected) {
+	transform: none;
+	border-color: transparent;
+	background: #172630;
+	box-shadow: none;
+}
+:root:not([data-theme="light"]) .editor-tab.selected {
+	transform: none;
+	border-color: transparent;
+	border-right-color: #263640;
+	border-bottom-color: transparent;
+	background: linear-gradient(180deg, #1a2c38, #15232c);
+	color: #e3f3ff;
+	box-shadow: inset 0 -2px #35a5ef;
+}
+:root:not([data-theme="light"]) .add-tab {
+	background: transparent;
+	box-shadow: none;
+}
+:root:not([data-theme="light"]) .add-tab:hover {
+	background: #172630;
+	box-shadow: none;
+}
+
+/* Use cool charcoal and blue tones across the dark IDE chrome. */
+:root:not([data-theme="light"]) .editor-toolbar,
+:root:not([data-theme="light"]) .editor-status {
+	background-color: #10171d;
+	background-image: linear-gradient(180deg, #151e25f0, #10171df5);
+}
+
+/* Shared dark dashboard palette: charcoal-blue shells and one restrained card layer. */
+:root:not([data-theme="light"]) .runtime-card,
+:root:not([data-theme="light"]) .workspace-switch,
+:root:not([data-theme="light"]) .editor-window,
+:root:not([data-theme="light"]) .console-panel,
+:root:not([data-theme="light"]) .metrics-panel,
+:root:not([data-theme="light"]) .history-card,
+:root:not([data-theme="light"]) .script-card,
+:root:not([data-theme="light"]) .settings-card,
+:root:not([data-theme="light"]) .analytics-stat,
+:root:not([data-theme="light"]) .analytics-note,
+:root:not([data-theme="light"]) .app-dialog,
+:root:not([data-theme="light"]) .confirm-dialog,
+:root:not([data-theme="light"]) .page-state,
+:root:not([data-theme="light"]) .empty-card {
+	background-color: #10171d;
+	background-image: linear-gradient(145deg, #151e25f0, #10171df5);
+	background-blend-mode: normal;
+}
+
+:root:not([data-theme="light"]) .metric-card,
+:root:not([data-theme="light"]) .performance-card,
+:root:not([data-theme="light"]) .runtime-info {
+	background-color: #141c23;
+	background-image: linear-gradient(145deg, #18222af0, #141c23f5);
+	background-blend-mode: normal;
+}
+
+:root:not([data-theme="light"]) .editor-toolbar,
+:root:not([data-theme="light"]) .editor-tabs,
+:root:not([data-theme="light"]) .editor-status,
+:root:not([data-theme="light"]) .console-header,
+:root:not([data-theme="light"]) .console-status,
+:root:not([data-theme="light"]) .history-card thead {
+	background-color: #10171d;
+	background-image: linear-gradient(180deg, #151e25f0, #10171df5);
+	background-blend-mode: normal;
+}
+
+:root:not([data-theme="light"]) .console-content {
+	background-color: #11181e;
+	background-image: none;
+}
+
+:root:not([data-theme="light"]) .setting-row,
+:root:not([data-theme="light"]) .comparison-row,
+:root:not([data-theme="light"]) .info-row {
+	background-color: transparent;
+	background-image: none;
+	border-color: #29343d;
+}
+
+:root:not([data-theme="light"]) .topbar {
+	background-color: #0d151b;
+}
+
+:root:not([data-theme="light"]) .sidebar {
+	background-color: #0b1319;
+}
+
+/* Dropdown entries should read as one menu, not separate outlined cards. */
+:root:not([data-theme="light"]) .project-switcher-menu,
+:root:not([data-theme="light"]) .project-options-menu {
+	background-color: #10171d;
+	background-image: none;
+	border-color: #29343d;
+	border-top-color: #29343d;
+	box-shadow: 0 12px 30px #0008;
+}
+
+:root:not([data-theme="light"]) .project-switcher-menu button,
+:root:not([data-theme="light"]) .project-options-menu button {
+	background: transparent;
+	border: 0;
+	border-radius: 5px;
+	box-shadow: none;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+:root:not([data-theme="light"]) .project-switcher-menu button:hover,
+:root:not([data-theme="light"]) .project-options-menu button:hover,
+:root:not([data-theme="light"])
+	.project-switcher-menu
+	button[aria-checked="true"] {
+	background: #1a242c;
+	box-shadow: none;
+}
+
+:root:not([data-theme="light"]) .project-menu-divider {
+	background: #29343d;
+}
+
+/* Keep account areas flat in both themes; retain spacing and text styling. */
+.profile,
+.sidebar-footer {
+	background: transparent !important;
+	background-image: none !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	:root[data-theme="light"] .topbar,
+	:root[data-theme="light"] .sidebar,
+	:root[data-theme="light"] .workspace-switch,
+	:root[data-theme="light"] .runtime-card,
+	:root[data-theme="light"] .editor-window,
+	:root[data-theme="light"] .console-panel,
+	:root[data-theme="light"] .metrics-panel,
+	:root[data-theme="light"] .metric-card,
+	:root[data-theme="light"] .performance-card,
+	:root[data-theme="light"] .runtime-info,
+	:root[data-theme="light"] .history-card,
+	:root[data-theme="light"] .script-card,
+	:root[data-theme="light"] .settings-card,
+	:root[data-theme="light"] .analytics-stat,
+	:root[data-theme="light"] .analytics-note,
+	:root[data-theme="light"] .app-dialog,
+	:root[data-theme="light"] .confirm-dialog {
+		backdrop-filter: none;
+		-webkit-backdrop-filter: none;
+	}
+}

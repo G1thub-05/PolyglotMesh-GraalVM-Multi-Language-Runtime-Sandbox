@@ -1,0 +1,27 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: polyglotmesh
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://polyglot:change-me@localhost:27017/polyglotmesh?authSource=admin}
+      auto-index-creation: true
+  jackson:
+    default-property-inclusion: non_null
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  execution:
+    timeout-ms: ${EXECUTION_TIMEOUT_MS:15000}
+    baseline-service-url: ${BASELINE_SERVICE_URL:}
+    max-code-size: ${MAX_CODE_SIZE:50000}
+    max-output-size: ${MAX_OUTPUT_SIZE:65536}
+    max-concurrent-executions: ${MAX_CONCURRENT_EXECUTIONS:4}
+    max-queue-size: ${MAX_EXECUTION_QUEUE_SIZE:16}
+    max-statements: ${MAX_STATEMENTS:1000000}
